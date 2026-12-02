@@ -1,0 +1,61 @@
+/* Amazon "orange" as the main brand color */
+:root {
+  --amazon-orange: #FF9900;
+  --amazon-dark: #CC7A00;
+  --background-color: #F9F9F9;
+  --text-color: #212529;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 400px;
+  margin: 80px auto;
+  text-align: center;
+}
+
+h1 {
+  color: var(--amazon-orange);
+  margin-bottom: 0.5em;
+}
+
+p {
+  margin-bottom: 1.5em;
+  font-size: 1.1rem;
+}
+
+.btn {
+  display: inline-block;
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.driver {
+  background-color: #FFC107;   /* amber, but we keep orange theme */
+  color: #212529;
+}
+
+.ops {
+  background-color: var(--amazon-orange);
+  color: #FFFFFF;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+/* Simple fallback if JS fails */
+.no-js .btn { display: block; }
