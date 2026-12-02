@@ -1,0 +1,277 @@
+Perfect! Let's restructure the entire project around **phases rather than days**, and make you the lead for **Phase 2: Project Setup and Infrastructure Foundation**.
+
+We'll still rotate responsibilities between phases, so you both get experience with data engineering, machine learning, infrastructure and application development.
+
+# **LastMile Optimizer — Phase-based task distribution**
+
+## **Phase 1 — Requirements, dataset analysis and architecture**
+
+Both work together
+
+**Objective:** Understand what you're building before setting up the project.
+
+| You — Person A                         | Teammate — Person B                          |
+| -------------------------------------- | -------------------------------------------- |
+| Understand the geospatial requirements | Explore the available dataset                |
+| Identify required technologies         | Identify available data fields               |
+| Help define the prediction features    | Identify missing data that must be simulated |
+| Participate in architecture design     | Participate in architecture design           |
+
+**Together, agree on:**
+
+- The prediction target: successful or failed delivery.
+- GPS trace and delivery data structures.
+- The features required by the model.
+- The offline and online pipelines.
+- How all the technologies will communicate.
+
+**Deliverable:** Dataset analysis, agreed data schemas and architecture diagram.
+
+## **Phase 2 — Project setup and infrastructure foundation**
+
+You lead this phase
+
+This is the phase you specifically want to handle. I think it's a great choice because it gives you practical experience with the infrastructure side before moving into the data pipeline.
+
+**Your responsibilities — Person A**
+
+You will initialize the project and prepare its working environment.
+
+1. Create the GitHub repository.
+2. Establish the project folder structure.
+3. Create the initial README and architecture documentation.
+4. Prepare the Docker Compose configuration.
+5. Define the services and their communication network.
+6. Configure the initial MinIO and MongoDB services.
+7. Prepare environment-variable files and configuration templates.
+8. Test that the basic infrastructure services start and communicate.
+
+A suggested folder structure:
+
+```
+lastmile-optimizer/
+│
+├── infrastructure/
+│   ├── docker-compose.yml
+│   └── minio/
+│
+├── data/
+│   ├── samples/
+│   └── schemas/
+│
+├── spark/
+│   ├── jobs/
+│   └── utils/
+│
+├── ml/
+│   ├── training/
+│   ├── evaluation/
+│   └── models/
+│
+├── backend/
+│   └── app/
+│
+├── frontend/
+│
+├── docs/
+│   └── architecture/
+│
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+**Your teammate — Person B**
+
+While you establish the project structure, your teammate should:
+
+1. Prepare the original dataset.
+2. Document the columns and data types.
+3. Identify the missing GPS information.
+4. Prepare the proposed GPS simulation structure.
+5. Prepare sample delivery and GPS records for testing.
+
+This way, your teammate contributes to the data side while you lead infrastructure.
+
+**Deliverable:** An initialized project, a working basic Docker Compose environment, MinIO and MongoDB services, and prepared sample data.
+
+*Important:* At this phase, you only need the infrastructure foundation. You don't have to finish the entire Spark/Sedona configuration or model-serving environment before proceeding.
+
+## **Phase 3 — Data preparation and ingestion**
+
+Teammate leads; you support
+
+Now you swap responsibilities.
+
+**Teammate — Person B leads:**
+
+- Prepare the delivery dataset.
+- Generate simulated timestamped GPS traces where necessary.
+- Associate drivers, routes and delivery records.
+- Validate the generated coordinates and timestamps.
+- Prepare the complete input dataset.
+
+**You — Person A support:**
+
+- Help upload raw files to MinIO.
+- Understand how data is read from object storage.
+- Help configure the Spark input environment.
+- Test that Spark can read the data.
+- Review the data structures.
+
+**Deliverable:** Original and simulated datasets stored and accessible for processing, with their origins clearly documented.
+
+## **Phase 4 — Geospatial processing with Spark and Sedona**
+
+You lead this phase
+
+Now you move into the data engineering and machine learning side.
+
+**You — Person A lead:**
+
+1. Load GPS records using PySpark.
+2. Group records by driver and route.
+3. Order observations by timestamp.
+4. Convert coordinates into spatial points with Sedona.
+5. Reconstruct driver trajectories.
+6. Calculate distances between consecutive points.
+7. Calculate zone density.
+8. Generate the processed geographical dataset.
+9. Save the results to MinIO.
+
+**Teammate — Person B support:**
+
+- Assist with data validation.
+- Test the generated output.
+- Help inspect geographical results.
+- Understand the Spark and Sedona transformations.
+- Verify that processed files are available in MinIO.
+
+**Deliverable:** Reconstructed routes, calculated distances, geographical features and processed datasets.
+
+## **Phase 5 — Feature engineering and machine learning**
+
+Teammate leads; you support
+
+Here you rotate again. Your teammate takes the lead on machine learning while you contribute to feature validation and evaluation.
+
+**Teammate — Person B leads:**
+
+1. Prepare the final training dataset.
+2. Calculate historical failure rates by zone and address where supported.
+3. Train the GBT classifier using Spark MLlib.
+4. Evaluate the model.
+5. Calculate precision, recall and the confusion matrix.
+6. Compare decision thresholds.
+7. Select a threshold based on operational costs.
+8. Save the trained model.
+
+**You — Person A support:**
+
+- Verify the input features.
+- Review the training and evaluation process.
+- Help calculate the operational cost.
+- Understand how GBT makes predictions.
+- Test that the model can be saved and reloaded.
+
+**Deliverable:** A trained GBT model, evaluation results, selected threshold and documented model input features.
+
+## **Phase 6 — Model serving and application integration**
+
+You lead model integration; teammate leads application interface
+
+This phase brings the data science and application sides together.
+
+**You — Person A**
+
+- Integrate the trained model with FastAPI.
+- Load model artifacts.
+- Retrieve the appropriate features.
+- Implement the prediction logic.
+- Apply the decision threshold.
+- Test REST endpoints.
+- Help finalize Docker networking.
+
+**Teammate — Person B**
+
+- Build the React driver interface.
+- Build the operations dashboard.
+- Connect the frontend to FastAPI.
+- Integrate MongoDB prediction history.
+- Display prediction probabilities and recommendations.
+
+**Deliverable:** A driver can select a delivery, request a prediction and receive the output from the actual trained model.
+
+## **Phase 7 — Full integration, testing and presentation**
+
+Both work together
+
+**Together:**
+
+- Run the complete environment through Docker Compose.
+- Test data ingestion and storage.
+- Test route reconstruction and distance calculations.
+- Test the trained model and prediction API.
+- Verify MongoDB prediction history.
+- Verify the React interfaces.
+- Fix integration problems.
+- Prepare the architecture and pipeline presentation.
+- Rehearse the demonstration.
+
+**Deliverable:** A functioning end-to-end prototype and a presentation both of you can defend.
+
+# **At a glance: who leads each phase?**
+
+Phase 1 — Requirements and architecture
+
+Phase lead: Both
+
+Both
+
+Phase 2 — Project setup and infrastructure
+
+Phase lead: You
+
+You
+
+Phase 3 — Data preparation and ingestion
+
+Phase lead: Teammate
+
+Teammate
+
+Phase 4 — Geospatial processing
+
+Phase lead: You
+
+You
+
+Phase 5 — Feature engineering and ML
+
+Phase lead: Teammate
+
+Teammate
+
+Phase 6 — Model serving and application
+
+Phase lead: Shared
+
+Shared
+
+Phase 7 — Integration and presentation
+
+Phase lead: Both
+
+Both
+
+## **Three rules for working phase by phase**
+
+**1. Every phase must have a deliverable.** Don't move to the next phase just because you've written code. Verify that the output works.
+
+**2. The supporting person must understand the implementation.** Don't let the lead become the only person who understands a component.
+
+**3. Every phase ends with a handover.** Document the input, output, commands to run and important technical decisions.
+
+My recommendation is to use this as your official task allocation. It gives you ownership of the initial project setup, lets you take the lead on geospatial engineering later, and gives your teammate meaningful ownership of data preparation and ML.
+
+Most importantly, you both get to experience different parts of the cloud and data science architecture rather than being restricted to one specialization.e
