@@ -87,7 +87,6 @@ services:
       - lastmile-net
 
   backend:
-    profiles: ["app"]
     image: python:3.11-slim
     container_name: lastmile-backend
     working_dir: /app
@@ -98,12 +97,10 @@ services:
       - lastmile-net
 
   frontend:
-    profiles: ["web"]
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
     container_name: lastmile-frontend
-    working_dir: /app
-    command: npm start
-    volumes:
-      - ./frontend:/app
     ports:
       - "${FRONTEND_PORT:-5173}:5173"
     networks:
