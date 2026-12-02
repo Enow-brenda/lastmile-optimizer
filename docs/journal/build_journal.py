@@ -160,8 +160,8 @@ def build() -> None:
 
     info_rows = [
         ["Document", "Project implementation and decision journal"],
-        ["Version", "0.2 (Phase 2 complete)"],
-        ["Status", "Phase 1 and Phase 2 documented; Phase 3 ready to start"],
+        ["Version", "0.3 (Phase 3 complete)"],
+        ["Status", "Phases 1-3 documented; Phase 4 ready to start"],
         ["Project type", "Geospatial analytics and machine learning"],
         ["Team", "Person A (infrastructure and geospatial) / Person B (data and machine learning)"],
         ["Last updated", "2026-12-02"],
@@ -188,6 +188,7 @@ def build() -> None:
         [
             ["0.1", "2026-12-02", "Phase 1", "Phase 1 design work consolidated and validated against the dataset."],
             ["0.2", "2026-12-02", "Phase 2", "Repository, Docker Compose infrastructure, MinIO and MongoDB verified."],
+            ["0.3", "2026-12-02", "Phase 3", "Cleaned dataset, synthetic relational layer, validation, MinIO ingestion and Spark read check."],
         ],
         widths=[0.8, 1.1, 1.0, 3.1],
     )
@@ -203,7 +204,8 @@ def build() -> None:
             "Decision log",
             "Phase 1 - Requirements, dataset analysis and architecture",
             "Phase 2 - Project setup and infrastructure foundation",
-            "Phase 3 to Phase 7 - Planned work",
+            "Phase 3 - Data preparation and ingestion",
+            "Phase 4 to Phase 7 - Planned work",
             "Appendix A - Command reference",
             "Appendix B - Glossary",
             "Appendix C - Requirements traceability",
@@ -351,6 +353,24 @@ def build() -> None:
              "The local registry proxy denied access to minio/minio and minio/mc; elestio/minio is a maintained MinIO image that also bundles the mc client.", "2"],
             ["DR-013", "Publish MongoDB on host port 27018.",
              "A MongoDB process already listens on 127.0.0.1:27017 on the workstation; using 27018 avoids a port collision while keeping the container port at 27017.", "2"],
+            ["DR-014", "Keep all 43,739 original rows and flag problems instead of dropping them.",
+             "Preserves traceability and lets later stages decide which records to use; modelling uses geo-valid rows while cleaning statistics remain auditable.", "3"],
+            ["DR-015", "Define valid geography as latitude 6-37 and longitude 68-98.",
+             "All genuine locations lie inside India; this flags the 3,693 rows with placeholder (0,0) coordinates without discarding their other attributes.", "3"],
+            ["DR-016", "Derive zones on a 0.1-degree grid.",
+             "A simple, deterministic spatial unit that supports density analysis and zone-level historical features without external boundary data.", "3"],
+            ["DR-017", "Build the synthetic layer from unique agent attribute combinations.",
+             "The original data has no driver identifier; grouping by Agent_Age, Agent_Rating, Vehicle and Area yields 1,017 stable synthetic agents whose attributes match the real rows.", "3"],
+            ["DR-018", "Generate outcomes with a documented logistic model plus latent zone difficulty.",
+             "Combines several plausible pre-departure factors, one latent per-zone effect and Bernoulli noise, then calibrates the intercept to the observed target rate instead of reusing a fixed constant.", "3"],
+            ["DR-019", "Give 35% of failed primary attempts a second attempt.",
+             "Mirrors real reattempt behaviour and yields a 12% reattempt share, giving the route and attempt tables a realistic sequence without inventing a third attempt.", "3"],
+            ["DR-020", "Generate 6-30 GPS points per geo-valid attempt with monotonic timestamps.",
+             "Produces trajectories that start near the store, end near the drop point and respect a capped speed, giving Spark and Sedona meaningful movement data.", "3"],
+            ["DR-021", "Write Parquet with microsecond timestamps.",
+             "Pandas writes nanosecond timestamps by default, which Spark 3.5 rejects with 'Illegal Parquet type: INT64 (TIMESTAMP(NANOS,false))'; coercing to microseconds fixes the mismatch.", "3"],
+            ["DR-022", "Store both raw CSV and processed Parquet in MinIO.",
+             "CSV keeps the data human-readable and portable; Parquet gives Spark columnar, typed reads. Manifests and the data dictionary sit beside them for governance.", "3"],
         ],
         widths=[0.55, 1.8, 3.15, 0.5],
     )
@@ -740,9 +760,286 @@ def build() -> None:
         "that Spark can later read the stored data.",
     )
 
-    # ============================================================ PHASES 3-7
+    # ================================================================ PHASE 3
     doc.add_page_break()
-    heading(doc, "7. Phase 3 to Phase 7 - Planned Work", 1)
+    heading(doc, "7. Phase 3 - Data Preparation and Ingestion", 1)
+    kv_para(doc, "Lead", "Person B")
+    kv_para(doc, "Status", "Complete")
+    kv_para(doc, "Deliverable", "Cleaned original dataset, synthetic relational layer, validated Parquet and MinIO ingestion")
+
+    heading(doc, "7.1 Phase objective", 2)
+    para(
+        doc,
+        "Turn the raw lecturer-provided CSV into analysis-ready data. The phase cleans the "
+        "original records, supplies the entities the original file lacks (agents, routes, "
+        "delivery attempts with outcomes and GPS traces) in a documented synthetic layer, "
+        "validates the result, and stores raw and processed data in MinIO so later Spark "
+        "jobs and the machine-learning phase can consume it.",
+    )
+
+    heading(doc, "7.2 What the phase required", 2)
+    table(
+        doc,
+        ["Requirement", "What it means"],
+        [
+            ["Cleaning", "Trim and normalise categorical fields, map literal 'NaN', handle missing values, correct out-of-range age and rating, and deal with placeholder coordinates."],
+            ["Derivation", "Create distance, time-of-day, weekend and zone fields needed for modelling and spatial analysis."],
+            ["Synthetic relational layer", "Generate agents, routes, delivery attempts with outcomes and GPS traces that stay consistent with the original rows."],
+            ["Validation", "Prove row counts, keys, relationships, ranges, geography and timestamp ordering."],
+            ["Ingestion", "Place the original file, synthetic tables, processed Parquet, manifests and the data dictionary in MinIO."],
+            ["Readiness", "Confirm that Spark can actually read the stored data before Phase 4 begins."],
+        ],
+        widths=[1.8, 4.2],
+    )
+
+    heading(doc, "7.3 Inputs available at the start", 2)
+    bullets(
+        doc,
+        [
+            "amazon_delivery.csv - 43,739 rows, 16 columns, no outcome or GPS fields.",
+            "The Phase 1 specification: entity model, synthetic-data rules and leakage constraints.",
+            "The Phase 2 environment: MinIO with raw, processed and models buckets, and a connected MongoDB.",
+        ],
+    )
+
+    heading(doc, "7.4 What was done", 2)
+
+    heading(doc, "7.4.1 Cleaning the original dataset", 3)
+    para(
+        doc,
+        "scripts/clean_data.py reads the original CSV, applies every rule recorded in Phase 1, "
+        "and writes a 30-column cleaned table to CSV and Parquet. No rows are dropped: problems "
+        "are corrected or flagged so the cleaning is auditable.",
+    )
+    table(
+        doc,
+        ["Rule", "Action", "Observed count"],
+        [
+            ["Categorical whitespace", "Trim Weather, Traffic, Vehicle, Area and Category", "Applied to all rows"],
+            ["Literal 'NaN ' in Traffic", "Map to Unknown", "91 rows"],
+            ["Missing Weather", "Fill with Unknown", "91 rows"],
+            ["Area typo", "Map Metropolitian to Metropolitan", "Corrected before grouping"],
+            ["Agent_Age below 18", "Clip to 18", "38 rows"],
+            ["Agent_Rating above 5", "Clip to 5", "53 rows"],
+            ["Agent_Rating missing", "Impute the median (4.7)", "54 rows"],
+            ["Placeholder store coordinates", "Flag store_coord_valid = 0 when outside latitude 6-37 / longitude 68-98", "3,693 rows"],
+            ["Placeholder drop coordinates", "Flag drop_coord_valid = 0 under the same bounding box", "3,505 rows"],
+            ["Distance", "Haversine distance when both coordinate pairs are valid, otherwise null", "40,046 values; mean 9.72 km, median 9.19 km, max 20.97 km"],
+            ["Pickup rollover", "Add one day when pickup time is earlier than order time", "Applied where needed"],
+            ["Time features", "Derive order_hour, day_of_week and is_weekend", "All rows"],
+            ["Zone", "Assign zone_id on a 0.1-degree grid", "145 distinct zones"],
+        ],
+        widths=[1.5, 2.5, 2.0],
+    )
+
+    heading(doc, "7.4.2 The synthetic relational layer", 3)
+    para(
+        doc,
+        "scripts/generate_synthetic.py builds four tables on top of the cleaned records with a "
+        "fixed seed (42). Every generated row carries is_synthetic = 1, and the original data is "
+        "never modified.",
+    )
+    table(
+        doc,
+        ["Table", "Rows", "How it is built"],
+        [
+            ["agents", "1,017", "One agent per unique (age, rating, vehicle) combination in the source; experience_years is derived."],
+            ["routes", "17,545", "One route per agent per delivery day, grouping that agent's attempts; planned distance from store-drop haversine and actual distance from the generated GPS."],
+            ["delivery_attempts", "46,383", "One primary attempt per order (43,739) plus a second attempt for 35% of failures (2,644 reattempts)."],
+            ["gps_traces", "1,030,497", "Six to thirty timestamped points for each of the 42,583 geo-valid attempts, starting near the store, ending near the drop point and respecting a capped speed."],
+        ],
+        widths=[1.3, 0.9, 3.8],
+    )
+    para(
+        doc,
+        "Outcomes are not drawn from a single fixed rate. A logistic score combines traffic, "
+        "weather, area, agent rating, agent age, vehicle, distance, hour, category and attempt "
+        "number, plus a latent per-zone difficulty and Bernoulli noise. The intercept is "
+        "calibrated so the primary failure rate matches the realistic target of 17%; the "
+        "generator reports 17.03%. Reattempts are calibrated separately and land at 12.1%. "
+        "Delivery_Time and any post-departure information are excluded by design, so the label "
+        "cannot leak into the features.",
+    )
+
+    heading(doc, "7.4.3 Validation", 3)
+    para(
+        doc,
+        "scripts/validate_data.py runs 41 checks and writes data/generated/validation_report.json. "
+        "The checks cover schema and column presence, key uniqueness, referential integrity "
+        "(every attempt points to a real order, agent and route), row counts, date ranges, "
+        "coordinate bounds, binary outcomes, the primary failure rate, the reattempt share, "
+        "GPS timestamp monotonicity, the speed cap, distance range, zone count and null "
+        "constraints. All 41 checks passed.",
+    )
+
+    heading(doc, "7.4.4 Ingestion into MinIO", 3)
+    para(
+        doc,
+        "scripts/upload_to_minio.py uploads the original file, the synthetic CSVs, the processed "
+        "Parquet, the manifests and the data dictionary, then prints a remote inventory to prove "
+        "what is stored. The upload overwrites objects by key, so re-running the pipeline is "
+        "idempotent.",
+    )
+    table(
+        doc,
+        ["Bucket / prefix", "Contents"],
+        [
+            ["raw/original/", "amazon_delivery.csv (unmodified)"],
+            ["raw/synthetic/", "agents.csv, routes.csv, delivery_attempts.csv, gps_traces.csv"],
+            ["raw/schemas/", "DATA_DICTIONARY.md"],
+            ["raw/manifests/", "manifest.json, cleaning_report.json, validation_report.json"],
+            ["processed/", "agents, deliveries_clean, delivery_attempts, gps_traces and routes as Parquet"],
+        ],
+        widths=[1.8, 4.2],
+    )
+
+    heading(doc, "7.5 Key numbers", 2)
+    table(
+        doc,
+        ["Measure", "Result"],
+        [
+            ["Original to cleaned", "43,739 rows x 16 columns to 43,739 rows x 30 columns"],
+            ["Geo-valid rows", "40,046 (91.6% of orders)"],
+            ["Invalid store / drop coordinates", "3,693 / 3,505 (flagged, not dropped)"],
+            ["Distance", "40,046 values; mean 9.72 km, median 9.19 km, maximum 20.97 km"],
+            ["Distinct zones", "145 on a 0.1-degree grid"],
+            ["Synthetic agents", "1,017"],
+            ["Synthetic routes", "17,545, spanning 2022-02-11 to 2022-04-08"],
+            ["Delivery attempts", "46,383 = 43,739 primary + 2,644 reattempts"],
+            ["Primary failure rate", "17.03% (target 17%)"],
+            ["Reattempt failure rate", "12.1% (target 12%)"],
+            ["GPS points", "1,030,497 across 42,583 attempts (about 24 points per attempt)"],
+            ["Validation", "41 of 41 checks passed"],
+            ["MinIO content", "14 objects, 150.22 MB (decimal; about 143 MiB)"],
+        ],
+        widths=[2.1, 3.9],
+    )
+
+    heading(doc, "7.6 Decisions made in Phase 3", 2)
+    para(
+        doc,
+        "The full reasoning is in the Decision Log (DR-014 to DR-022). The main choices were: "
+        "keep every row and flag problems rather than delete records; use a latitude/longitude "
+        "bounding box to detect placeholder coordinates; use a 0.1-degree grid for zones; build "
+        "agents from observed attribute combinations; generate outcomes from multiple pre-departure "
+        "factors with a latent zone effect and calibrate the rate; give 35% of failures a second "
+        "attempt; generate 6-30 GPS points per geo-valid attempt; write Parquet with microsecond "
+        "timestamps; and store both CSV and Parquet in MinIO.",
+    )
+
+    heading(doc, "7.7 Problems encountered and solutions", 2)
+    table(
+        doc,
+        ["Problem", "Cause", "Solution"],
+        [
+            ["Traffic contained the literal text 'NaN '", "Dirty export value, not a true null.", "Trimmed the field and mapped the literal to Unknown, together with genuinely missing weather."],
+            ["Store and drop coordinates at (0,0)", "Placeholder values for unknown locations.", "Flagged with a validity bounding box; distance is computed only when both pairs are valid."],
+            ["Impossible agent ages and ratings", "Data-entry noise.", "Clipped age to 18-65 and rating to 1-5, and imputed 54 missing ratings with the median."],
+            ["Spark rejected the Parquet files", "Pandas wrote nanosecond timestamps; Spark 3.5 raised 'Illegal Parquet type: INT64 (TIMESTAMP(NANOS,false))'.", "Wrote Parquet with coerce_timestamps='us' and allow_truncated_timestamps=True; all tables then read correctly."],
+            ["Spark could not start for an S3A read on Windows", "Hadoop looked for winutils and reported 'HADOOP_HOME and hadoop.home.dir are unset'.", "Installed Hadoop 3.3.1 winutils into a git-ignored .hadoop folder and set HADOOP_HOME and PATH; the Linux Spark containers in Phase 4 do not need this step."],
+            ["First MinIO read reported PATH_NOT_FOUND", "The first path assumed a directory; MinIO stores the file as a single object key.", "Read the exact key s3a://processed/<table>.parquet."],
+            ["ShutdownHookManager temp-dir error after a Spark run", "Windows file locking during Spark shutdown.", "Benign cleanup message; it appears after a successful read and does not affect results."],
+        ],
+        widths=[1.6, 2.3, 2.1],
+    )
+
+    heading(doc, "7.8 Deliverables produced", 2)
+    table(
+        doc,
+        ["Deliverable", "Location"],
+        [
+            ["Cleaning pipeline", "scripts/clean_data.py"],
+            ["Synthetic generator", "scripts/generate_synthetic.py"],
+            ["Validation suite", "scripts/validate_data.py"],
+            ["MinIO uploader", "scripts/upload_to_minio.py"],
+            ["One-command pipeline", "scripts/run_phase3.py"],
+            ["Spark read check", "scripts/spark_read_check.py"],
+            ["Optional Windows helper", "scripts/setup_winutils.ps1"],
+            ["Data dictionary and lineage", "data/schemas/DATA_DICTIONARY.md"],
+            ["Committed samples", "data/samples/sample_*.csv"],
+            ["Generated datasets and reports", "data/generated/ (git-ignored)"],
+            ["Stored data", "MinIO raw/ and processed/"],
+            ["This journal, Phase 3 entry", "docs/PROJECT_JOURNAL.docx"],
+        ],
+        widths=[2.4, 3.6],
+    )
+
+    heading(doc, "7.9 Reproduction and verification", 2)
+    para(doc, "Run the whole phase with one command:", bold=True)
+    para(doc, "python scripts/run_phase3.py")
+    para(doc, "Or run the steps individually:", bold=True)
+    numbered(
+        doc,
+        [
+            "python scripts/clean_data.py",
+            "python scripts/generate_synthetic.py",
+            "python scripts/validate_data.py",
+            "python scripts/upload_to_minio.py",
+            "python scripts/spark_read_check.py",
+            "python scripts/spark_read_check.py --minio",
+        ],
+    )
+    para(doc, "Expected result:", bold=True)
+    table(
+        doc,
+        ["Step", "Expected output"],
+        [
+            ["Clean", "43,739 rows preserved; geo-valid rows 40,046; 145 zones; distance statistics printed."],
+            ["Generate", "agents 1,017; routes 17,545; attempts 46,383; GPS 1,030,497; primary failure rate 0.1703."],
+            ["Validate", "Validation: 41/41 checks passed."],
+            ["Upload", "14 objects uploaded and a remote inventory listing."],
+            ["Spark local", "All five tables read with the expected row counts."],
+            ["Spark MinIO", "The same five tables read from s3a://processed and 'PASSED against MinIO'."],
+        ],
+        widths=[1.5, 4.5],
+    )
+
+    heading(doc, "7.10 Evidence of completion", 2)
+    table(
+        doc,
+        ["Check", "Observed result"],
+        [
+            ["Cleaning", "43,739 in and 43,739 out; 40,046 geo-valid; 145 zones; mean distance 9.72 km."],
+            ["Generation", "1,017 agents, 17,545 routes, 46,383 attempts, 1,030,497 GPS points; primary failure 0.1703, reattempt failure 0.121."],
+            ["Validation", "41 of 41 checks passed; validation_report.json written."],
+            ["Spark local read", "deliveries_clean 43,739; delivery_attempts 46,383; agents 1,017; routes 17,545; gps_traces 1,030,497."],
+            ["Spark MinIO read", "The same counts read from s3a://processed/<table>.parquet; PASSED against MinIO."],
+            ["MinIO inventory", "14 objects, 150.22 MB; raw, processed, schemas and manifests present."],
+            ["Signal check", "A quick HistGradientBoosting baseline on pre-departure factors, without zone history, reached ROC-AUC 0.636 and PR-AUC 0.256 against a 17% positive rate, showing the label is learnable but not trivially separable."],
+        ],
+        widths=[1.8, 4.2],
+    )
+
+    heading(doc, "7.11 How to defend this phase", 2)
+    table(
+        doc,
+        ["Likely question", "Answer"],
+        [
+            ["Why generate outcomes at all?", "The original dataset has no delivery status, GPS, driver or route fields, so the specification's prediction and route-analysis capabilities cannot be demonstrated without supplementary data. The layer is seeded, labelled is_synthetic, documented and excluded from any claim about real-world performance."],
+            ["Is the target rigged to be easy?", "No. It comes from a multi-factor logistic model with a latent per-zone difficulty and Bernoulli noise, calibrated only at the intercept. A quick baseline without zone history reaches AUC 0.64, so the signal is moderate and realistic rather than perfect."],
+            ["Why keep invalid rows?", "Dropping them would hide data-quality problems and break traceability. They are flagged, and modelling uses only geo-valid attempts, so the audit trail and the modelling set are both defensible."],
+            ["How is leakage prevented?", "Delivery_Time and post-departure information are excluded, and outcomes are generated only from information available before departure. Zone difficulty is latent, so downstream models can only learn it from past outcomes."],
+            ["Why 35% reattempts?", "It mirrors the real behaviour that some failures are retried, produces a 12% reattempt share, and keeps the scope to one reattempt rather than an open-ended chain."],
+            ["Why both CSV and Parquet?", "CSV is portable and human-auditable; Parquet is typed and columnar for Spark. Keeping both supports governance and performance."],
+            ["How do you know Spark can use it?", "Spark read all five processed tables locally and directly from MinIO with matching row counts. The nanosecond-timestamp incompatibility was found and fixed rather than assumed away."],
+            ["Is the pipeline reproducible?", "A fixed seed (42), scripted steps and a manifest recording the source, parameters, row counts and geospatial summary make the run repeatable; the one-command pipeline reruns every stage."],
+        ],
+        widths=[2.0, 4.0],
+    )
+
+    heading(doc, "7.12 Handover to Phase 4", 2)
+    para(
+        doc,
+        "Phase 4 receives clean, validated Parquet in MinIO plus GPS traces with monotonic "
+        "timestamps, route identifiers and zone assignments. Person A can now use PySpark and "
+        "Sedona to build spatial points, reconstruct trajectories, compute consecutive "
+        "distances, measure zone density and write geospatial features back to MinIO. The "
+        "local and S3A read checks prove the storage path is ready.",
+    )
+
+    # ============================================================ PHASES 4-7
+    doc.add_page_break()
+    heading(doc, "8. Phase 4 to Phase 7 - Planned Work", 1)
     para(
         doc,
         "The remaining phases are summarised here and will be expanded into full journal entries "
@@ -752,9 +1049,6 @@ def build() -> None:
         doc,
         ["Phase", "Lead", "Planned work", "Deliverable"],
         [
-            ["3 - Data preparation and ingestion", "Person B",
-             "Clean the dataset (trim categories, fix literal NaN, nulls, invalid coordinates and ratings); derive zones; generate agents, routes, GPS traces and delivery attempts with documented outcomes; upload raw and processed data to MinIO.",
-             "Original and synthetic datasets stored and accessible"],
             ["4 - Geospatial processing", "Person A",
              "Load GPS with PySpark, order by timestamp, build Sedona points, reconstruct trajectories, compute consecutive distances and zone density, write Parquet to MinIO.",
              "Reconstructed routes, distances and geographical features"],
@@ -785,6 +1079,14 @@ def build() -> None:
             ["View logs", "docker compose --env-file .env -f infrastructure/docker-compose.yml logs -f"],
             ["Stop services", "docker compose --env-file .env -f infrastructure/docker-compose.yml down"],
             ["Start Spark services", "docker compose --env-file .env -f infrastructure/docker-compose.yml --profile processing up -d"],
+            ["Run the Phase 3 pipeline", "python scripts/run_phase3.py"],
+            ["Clean the dataset", "python scripts/clean_data.py"],
+            ["Generate the synthetic layer", "python scripts/generate_synthetic.py"],
+            ["Validate the datasets", "python scripts/validate_data.py"],
+            ["Upload to MinIO", "python scripts/upload_to_minio.py"],
+            ["Spark read (local)", "python scripts/spark_read_check.py"],
+            ["Spark read (MinIO)", "python scripts/spark_read_check.py --minio"],
+            ["Prepare Windows winutils", "./scripts/setup_winutils.ps1"],
             ["Regenerate journal", "python docs/journal/build_journal.py"],
         ],
         widths=[2.0, 4.0],
@@ -805,6 +1107,12 @@ def build() -> None:
             ["PR-AUC", "Area under the precision-recall curve, useful for imbalanced classification."],
             ["Synthetic data", "Generated data that supplements the original dataset when a required field is missing."],
             ["MinIO", "S3-compatible object storage used for raw, processed and model data."],
+            ["Parquet", "A typed, columnar file format used for the processed datasets."],
+            ["S3A", "The Hadoop filesystem connector that lets Spark read S3-compatible storage such as MinIO."],
+            ["Zone", "A 0.1-degree grid cell used as a spatial unit for density and historical features."],
+            ["Reattempt", "A second delivery attempt after a primary attempt failed."],
+            ["Manifest", "A JSON record of generation parameters, source paths and row counts."],
+            ["winutils", "Windows helper binaries required by Hadoop and Spark file access on Windows."],
         ],
         widths=[1.5, 4.5],
     )
@@ -814,16 +1122,16 @@ def build() -> None:
     para(
         doc,
         "Functional requirements from the Phase 1 specification and where they are addressed. "
-        "Later phases complete the remaining rows.",
+        "Phases 4-7 complete the remaining rows.",
     )
     table(
         doc,
         ["Requirement", "Description", "Addressed in"],
         [
-            ["FR-01", "Import delivery datasets", "Phase 3"],
-            ["FR-02", "Validate and preprocess records", "Phase 3"],
-            ["FR-03", "Integrate delivery, geographical and operational data", "Phase 3"],
-            ["FR-04", "Maintain entity relationships", "Phase 3"],
+            ["FR-01", "Import delivery datasets", "Phase 3 (complete)"],
+            ["FR-02", "Validate and preprocess records", "Phase 3 (complete)"],
+            ["FR-03", "Integrate delivery, geographical and operational data", "Phase 3 (complete)"],
+            ["FR-04", "Maintain entity relationships", "Phase 3 (complete)"],
             ["FR-05", "Visualise delivery locations", "Phase 6"],
             ["FR-06", "Calculate geographical distances", "Phase 4"],
             ["FR-07", "Analyse density and geographical performance", "Phase 4"],

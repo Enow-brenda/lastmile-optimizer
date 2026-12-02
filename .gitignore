@@ -12,7 +12,7 @@ frontend/build/
 frontend/dist/
 ml/models/*
 !ml/models/.gitkeep
-data/samples/*
-!data/samples/.gitkeep
+data/generated/
 data/processed/
 docs/journal/build/
+.hadoop/

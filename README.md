@@ -2,7 +2,7 @@
 
 Geospatial analytics and machine-learning system for last-mile delivery risk prediction.
 
-Current status: **Phase 2 — project setup and infrastructure foundation**.
+Current status: **Phase 3 complete — data preparation, synthetic layer and ingestion**.
 
 ## Layout
 
@@ -48,6 +48,45 @@ docker compose -f infrastructure/docker-compose.yml --profile processing up -d
 docker compose -f infrastructure/docker-compose.yml --profile app up -d
 docker compose -f infrastructure/docker-compose.yml --profile web up -d
 ```
+
+## Phase 3 data pipeline
+
+Runs cleaning, synthetic generation, validation and MinIO upload in order:
+
+```powershell
+python scripts/run_phase3.py
+```
+
+Individual steps:
+
+```powershell
+python scripts/clean_data.py          # clean the original dataset
+python scripts/generate_synthetic.py  # agents, routes, attempts, GPS traces
+python scripts/validate_data.py       # 41 structural/geospatial checks
+python scripts/upload_to_minio.py     # raw + processed data to MinIO
+python scripts/spark_read_check.py    # Spark reads local Parquet
+python scripts/spark_read_check.py --minio
+```
+
+On Windows, `--minio` needs the Hadoop winutils helper:
+
+```powershell
+./scripts/setup_winutils.ps1
+$env:HADOOP_HOME = (Resolve-Path .\.hadoop).Path
+$env:PATH = "$env:HADOOP_HOME\bin;$env:PATH"
+```
+
+Outputs:
+
+```
+data/generated/    cleaned, synthetic and processed tables (git-ignored)
+data/samples/      small committed samples of every table
+data/schemas/      DATA_DICTIONARY.md with lineage and rules
+```
+
+MinIO layout: `raw/original`, `raw/synthetic`, `raw/schemas`, `raw/manifests`,
+and `processed/*.parquet`. Synthetic records carry `is_synthetic = 1`; original
+data is never modified.
 
 ## Documentation
 

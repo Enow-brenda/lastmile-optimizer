@@ -1,7 +1,7 @@
 # LastMile Optimizer — Architecture Overview
 
-This document summarises the architecture fixed during Phase 1 and the infrastructure
-foundation built in Phase 2.
+This document summarises the architecture fixed during Phase 1, the infrastructure
+foundation built in Phase 2 and the data products delivered in Phase 3.
 
 ## Layers
 
@@ -47,18 +47,33 @@ by service name (`minio`, `mongo`, `spark-master`).
 - Healthchecks gate `minio-init` so buckets are created only after MinIO is ready.
 - Configuration is supplied through `.env` (template in `.env.example`).
 
+## Phase 3 concrete data products
+
+| Table | Rows | Storage |
+| --- | --- | --- |
+| `deliveries_clean` | 43,739 | `processed/deliveries_clean.parquet` |
+| `agents` | 1,017 | `processed/agents.parquet` |
+| `routes` | 17,545 | `processed/routes.parquet` |
+| `delivery_attempts` | 46,383 | `processed/delivery_attempts.parquet` |
+| `gps_traces` | 1,030,497 | `processed/gps_traces.parquet` |
+
+The original file, synthetic CSVs, data dictionary and manifests sit under `raw/`.
+All generated rows carry `is_synthetic = 1`. Validation passes 41/41 checks, and
+Spark reads every processed table both locally and from MinIO over S3A.
+
 ## Data flow
 
-1. Raw files land in MinIO `raw`.
-2. Spark/Sedona reads `raw`, cleans and enriches, writes Parquet to `processed`.
-3. Feature engineering and model training read `processed`, write model artifacts to
+1. Raw original and synthetic files land in MinIO `raw`.
+2. Phase 3 cleaning and generation produce typed Parquet in `processed`.
+3. Spark/Sedona reads `processed`, reconstructs trajectories and enriches spatial
+   features, writing the results back to `processed`.
+4. Feature engineering and model training read `processed`, write model artifacts to
    `models`.
-4. FastAPI loads the model, reads feature data, writes predictions/outcomes to
+5. FastAPI loads the model, reads feature data, writes predictions/outcomes to
    MongoDB, and serves the React interfaces.
 
 ## Forward phases
 
-- Phase 3: cleaning and synthetic relational layer (agents, routes, GPS, attempts).
 - Phase 4: Spark + Sedona trajectory reconstruction and spatial features.
 - Phase 5: feature engineering and GBT training/evaluation.
 - Phase 6: FastAPI serving and React interfaces.
