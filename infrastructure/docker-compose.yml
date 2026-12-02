@@ -99,12 +99,13 @@ services:
 
   frontend:
     profiles: ["web"]
-    image: node:20-alpine
     container_name: lastmile-frontend
     working_dir: /app
     command: npm start
+    volumes:
+      - ./frontend:/app
     ports:
-      - "${FRONTEND_PORT:-3000}:3000"
+      - "${FRONTEND_PORT:-5173}:5173"
     networks:
       - lastmile-net
 
