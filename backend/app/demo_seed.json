@@ -1,0 +1,6069 @@
+{
+  "meta": {
+    "generated_at": "2026-12-04T09:43:08.460072+00:00",
+    "source": "data/generated/*.parquet",
+    "note": "Compact real-data subset for the interactive demo. Tracking is a replay of stored GPS routes, not live telemetry.",
+    "primary_failure_rate": 0.1777,
+    "model_metrics": {
+      "pr_auc": 0.21359031254660213,
+      "roc_auc": 0.5733502904408573,
+      "trainRows": 34163,
+      "testRows": 8420
+    },
+    "data_validation_checks": 41
+  },
+  "drivers": [
+    {
+      "agent_id": "AGT0095",
+      "agent_age": 21.0,
+      "agent_rating": 4.7,
+      "vehicle": "motorcycle",
+      "experience_years": 0.6,
+      "total_deliveries": 212,
+      "route_count": 44,
+      "seed_deliveries": 3
+    },
+    {
+      "agent_id": "AGT0050",
+      "agent_age": 20.0,
+      "agent_rating": 4.9,
+      "vehicle": "motorcycle",
+      "experience_years": 0.3,
+      "total_deliveries": 218,
+      "route_count": 42,
+      "seed_deliveries": 3
+    },
+    {
+      "agent_id": "AGT0153",
+      "agent_age": 22.0,
+      "agent_rating": 4.9,
+      "vehicle": "motorcycle",
+      "experience_years": 0.5,
+      "total_deliveries": 210,
+      "route_count": 43,
+      "seed_deliveries": 3
+    },
+    {
+      "agent_id": "AGT0098",
+      "agent_age": 21.0,
+      "agent_rating": 4.8,
+      "vehicle": "motorcycle",
+      "experience_years": 0.3,
+      "total_deliveries": 216,
+      "route_count": 44,
+      "seed_deliveries": 3
+    },
+    {
+      "agent_id": "AGT0296",
+      "agent_age": 25.0,
+      "agent_rating": 4.6,
+      "vehicle": "scooter",
+      "experience_years": 2.9,
+      "total_deliveries": 143,
+      "route_count": 43,
+      "seed_deliveries": 3
+    },
+    {
+      "agent_id": "AGT0252",
+      "agent_age": 24.0,
+      "agent_rating": 4.8,
+      "vehicle": "scooter",
+      "experience_years": 2.4,
+      "total_deliveries": 139,
+      "route_count": 43,
+      "seed_deliveries": 3
+    },
+    {
+      "agent_id": "AGT0351",
+      "agent_age": 26.0,
+      "agent_rating": 4.7,
+      "vehicle": "scooter",
+      "experience_years": 2.5,
+      "total_deliveries": 140,
+      "route_count": 43,
+      "seed_deliveries": 3
+    },
+    {
+      "agent_id": "AGT0048",
+      "agent_age": 20.0,
+      "agent_rating": 4.8,
+      "vehicle": "scooter",
+      "experience_years": 0.4,
+      "total_deliveries": 138,
+      "route_count": 42,
+      "seed_deliveries": 3
+    },
+    {
+      "agent_id": "AGT0046",
+      "agent_age": 20.0,
+      "agent_rating": 4.7,
+      "vehicle": "van",
+      "experience_years": 0.8,
+      "total_deliveries": 42,
+      "route_count": 24,
+      "seed_deliveries": 3
+    },
+    {
+      "agent_id": "AGT0152",
+      "agent_age": 22.0,
+      "agent_rating": 4.8,
+      "vehicle": "van",
+      "experience_years": 1.6,
+      "total_deliveries": 40,
+      "route_count": 27,
+      "seed_deliveries": 3
+    },
+    {
+      "agent_id": "AGT0710",
+      "agent_age": 33.0,
+      "agent_rating": 4.9,
+      "vehicle": "van",
+      "experience_years": 3.8,
+      "total_deliveries": 39,
+      "route_count": 26,
+      "seed_deliveries": 3
+    },
+    {
+      "agent_id": "AGT0956",
+      "agent_age": 38.0,
+      "agent_rating": 4.8,
+      "vehicle": "van",
+      "experience_years": 8.2,
+      "total_deliveries": 39,
+      "route_count": 24,
+      "seed_deliveries": 3
+    }
+  ],
+  "deliveries": [
+    {
+      "delivery_id": "ATT000758",
+      "order_id": "dixf913558385",
+      "route_id": "RTE01183",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-02-11T21:20:00",
+      "source_agent_id": "AGT0095",
+      "zone_id": "Z226_884",
+      "store": {
+        "lat": 22.552672,
+        "lon": 88.352885
+      },
+      "drop": {
+        "lat": 22.612672,
+        "lon": 88.412885
+      },
+      "distance_km": 9.0673,
+      "path_distance_km": 9.3109,
+      "duration_min": 85.0,
+      "route_stop_count": 1,
+      "planned_distance_km": 9.081,
+      "planned_duration_min": 85.0,
+      "point_count": 19,
+      "route": [
+        [
+          22.552672,
+          88.352885
+        ],
+        [
+          22.554482,
+          88.358501
+        ],
+        [
+          22.558314,
+          88.36389
+        ],
+        [
+          22.560939,
+          88.368458
+        ],
+        [
+          22.563371,
+          88.3722
+        ],
+        [
+          22.567023,
+          88.376958
+        ],
+        [
+          22.569941,
+          88.380884
+        ],
+        [
+          22.572404,
+          88.38431
+        ],
+        [
+          22.574643,
+          88.386001
+        ],
+        [
+          22.57721,
+          88.388423
+        ],
+        [
+          22.579938,
+          88.391497
+        ],
+        [
+          22.582699,
+          88.393794
+        ],
+        [
+          22.585191,
+          88.395771
+        ],
+        [
+          22.590714,
+          88.399915
+        ],
+        [
+          22.594313,
+          88.402614
+        ],
+        [
+          22.597203,
+          88.404413
+        ],
+        [
+          22.604328,
+          88.407401
+        ],
+        [
+          22.60781,
+          88.41025
+        ],
+        [
+          22.612672,
+          88.412885
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 9.0673,
+        "zone_attempt_count": 370.0,
+        "zone_primary_attempts": 340.0,
+        "cell_area_km2": 113.8636,
+        "zone_attempt_density_per_km2": 3.2495,
+        "zone_primary_density_per_km2": 2.986,
+        "route_stop_count": 1.0,
+        "route_planned_distance_km": 9.081,
+        "route_planned_duration_min": 85.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z226_884",
+        "centroid": [
+          22.5912,
+          88.4107
+        ],
+        "attempt_count": 370,
+        "primary_attempts": 340,
+        "primary_failure_rate": 0.2265,
+        "failure_rate": 0.2135,
+        "failure_lift": 1.2741,
+        "hotspot_tier": "High",
+        "hotspot_rank": 18.0
+      }
+    },
+    {
+      "delivery_id": "ATT024277",
+      "order_id": "kzcs593828501",
+      "route_id": "RTE01206",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-03-16T20:40:00",
+      "source_agent_id": "AGT0095",
+      "zone_id": "Z227_760",
+      "store": {
+        "lat": 22.651847,
+        "lon": 75.881991
+      },
+      "drop": {
+        "lat": 22.721847,
+        "lon": 75.951991
+      },
+      "distance_km": 10.575,
+      "path_distance_km": 10.9024,
+      "duration_min": 225.0,
+      "route_stop_count": 9,
+      "planned_distance_km": 93.492,
+      "planned_duration_min": 1136.0,
+      "point_count": 30,
+      "route": [
+        [
+          22.651847,
+          75.881991
+        ],
+        [
+          22.653796,
+          75.884722
+        ],
+        [
+          22.654933,
+          75.88843
+        ],
+        [
+          22.657413,
+          75.891929
+        ],
+        [
+          22.659417,
+          75.895589
+        ],
+        [
+          22.661371,
+          75.899968
+        ],
+        [
+          22.663165,
+          75.902242
+        ],
+        [
+          22.665005,
+          75.905747
+        ],
+        [
+          22.667147,
+          75.908289
+        ],
+        [
+          22.669185,
+          75.911511
+        ],
+        [
+          22.671861,
+          75.914412
+        ],
+        [
+          22.672895,
+          75.915891
+        ],
+        [
+          22.675474,
+          75.919281
+        ],
+        [
+          22.677092,
+          75.92168
+        ],
+        [
+          22.679645,
+          75.923639
+        ],
+        [
+          22.68284,
+          75.926446
+        ],
+        [
+          22.685535,
+          75.928116
+        ],
+        [
+          22.687651,
+          75.930397
+        ],
+        [
+          22.688836,
+          75.932199
+        ],
+        [
+          22.692147,
+          75.933543
+        ],
+        [
+          22.693818,
+          75.934947
+        ],
+        [
+          22.695445,
+          75.936438
+        ],
+        [
+          22.699962,
+          75.938529
+        ],
+        [
+          22.701851,
+          75.940277
+        ],
+        [
+          22.704874,
+          75.942447
+        ],
+        [
+          22.70896,
+          75.945388
+        ],
+        [
+          22.711902,
+          75.946916
+        ],
+        [
+          22.715758,
+          75.948759
+        ],
+        [
+          22.718823,
+          75.950698
+        ],
+        [
+          22.721847,
+          75.951991
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 10.575,
+        "zone_attempt_count": 51.0,
+        "zone_primary_attempts": 48.0,
+        "cell_area_km2": 113.7826,
+        "zone_attempt_density_per_km2": 0.4482,
+        "zone_primary_density_per_km2": 0.4219,
+        "route_stop_count": 9.0,
+        "route_planned_distance_km": 93.492,
+        "route_planned_duration_min": 1136.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z227_760",
+        "centroid": [
+          22.7315,
+          75.9616
+        ],
+        "attempt_count": 51,
+        "primary_attempts": 48,
+        "primary_failure_rate": 0.125,
+        "failure_rate": 0.1373,
+        "failure_lift": 0.7033,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT046231",
+      "order_id": "wqls982746096",
+      "route_id": "RTE01226",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-04-06T23:35:00",
+      "source_agent_id": "AGT0095",
+      "zone_id": "Z229_760",
+      "store": {
+        "lat": 22.745536,
+        "lon": 75.893106
+      },
+      "drop": {
+        "lat": 22.855536,
+        "lon": 76.003106
+      },
+      "distance_km": 16.6116,
+      "path_distance_km": 16.977,
+      "duration_min": 19.0,
+      "route_stop_count": 6,
+      "planned_distance_km": 88.313,
+      "planned_duration_min": 759.0,
+      "point_count": 6,
+      "route": [
+        [
+          22.745536,
+          75.893106
+        ],
+        [
+          22.766063,
+          75.929331
+        ],
+        [
+          22.786443,
+          75.955009
+        ],
+        [
+          22.805501,
+          75.972634
+        ],
+        [
+          22.823744,
+          75.984823
+        ],
+        [
+          22.855536,
+          76.003106
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 16.6116,
+        "zone_attempt_count": 502.0,
+        "zone_primary_attempts": 465.0,
+        "cell_area_km2": 113.6196,
+        "zone_attempt_density_per_km2": 4.4183,
+        "zone_primary_density_per_km2": 4.0926,
+        "route_stop_count": 6.0,
+        "route_planned_distance_km": 88.313,
+        "route_planned_duration_min": 759.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z229_760",
+        "centroid": [
+          22.867,
+          76.0093
+        ],
+        "attempt_count": 502,
+        "primary_attempts": 465,
+        "primary_failure_rate": 0.2086,
+        "failure_rate": 0.2032,
+        "failure_lift": 1.1736,
+        "hotspot_tier": "High",
+        "hotspot_rank": 28.0
+      }
+    },
+    {
+      "delivery_id": "ATT000737",
+      "order_id": "avjb470156999",
+      "route_id": "RTE00611",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-02-11T20:55:00",
+      "source_agent_id": "AGT0050",
+      "zone_id": "Z255_819",
+      "store": {
+        "lat": 25.459775,
+        "lon": 81.834841
+      },
+      "drop": {
+        "lat": 25.509775,
+        "lon": 81.884841
+      },
+      "distance_km": 7.4804,
+      "path_distance_km": 7.6878,
+      "duration_min": 75.0,
+      "route_stop_count": 1,
+      "planned_distance_km": 7.49,
+      "planned_duration_min": 75.0,
+      "point_count": 17,
+      "route": [
+        [
+          25.459775,
+          81.834841
+        ],
+        [
+          25.462234,
+          81.838845
+        ],
+        [
+          25.463993,
+          81.842434
+        ],
+        [
+          25.466772,
+          81.84735
+        ],
+        [
+          25.468533,
+          81.850394
+        ],
+        [
+          25.47167,
+          81.85494
+        ],
+        [
+          25.473915,
+          81.858431
+        ],
+        [
+          25.476598,
+          81.861301
+        ],
+        [
+          25.480624,
+          81.865274
+        ],
+        [
+          25.483929,
+          81.867552
+        ],
+        [
+          25.486882,
+          81.871221
+        ],
+        [
+          25.489866,
+          81.872853
+        ],
+        [
+          25.494344,
+          81.875638
+        ],
+        [
+          25.497203,
+          81.878247
+        ],
+        [
+          25.502495,
+          81.881351
+        ],
+        [
+          25.505138,
+          81.883322
+        ],
+        [
+          25.509775,
+          81.884841
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 7.4804,
+        "zone_attempt_count": 393.0,
+        "zone_primary_attempts": 358.0,
+        "cell_area_km2": 111.3761,
+        "zone_attempt_density_per_km2": 3.5286,
+        "zone_primary_density_per_km2": 3.2143,
+        "route_stop_count": 1.0,
+        "route_planned_distance_km": 7.49,
+        "route_planned_duration_min": 75.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z255_819",
+        "centroid": [
+          25.5069,
+          81.8932
+        ],
+        "attempt_count": 393,
+        "primary_attempts": 358,
+        "primary_failure_rate": 0.2235,
+        "failure_rate": 0.2188,
+        "failure_lift": 1.2572,
+        "hotspot_tier": "High",
+        "hotspot_rank": 19.0
+      }
+    },
+    {
+      "delivery_id": "ATT025292",
+      "order_id": "bymv161218770",
+      "route_id": "RTE00633",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-03-17T16:45:00",
+      "source_agent_id": "AGT0050",
+      "zone_id": "Z186_739",
+      "store": {
+        "lat": 18.546258,
+        "lon": 73.904337
+      },
+      "drop": {
+        "lat": 18.586258,
+        "lon": 73.944337
+      },
+      "distance_km": 6.1182,
+      "path_distance_km": 6.4106,
+      "duration_min": 120.0,
+      "route_stop_count": 7,
+      "planned_distance_km": 44.229,
+      "planned_duration_min": 755.0,
+      "point_count": 26,
+      "route": [
+        [
+          18.546258,
+          73.904337
+        ],
+        [
+          18.547569,
+          73.906781
+        ],
+        [
+          18.54806,
+          73.908355
+        ],
+        [
+          18.550808,
+          73.911812
+        ],
+        [
+          18.551649,
+          73.913239
+        ],
+        [
+          18.552604,
+          73.915393
+        ],
+        [
+          18.554148,
+          73.917348
+        ],
+        [
+          18.555158,
+          73.919202
+        ],
+        [
+          18.55615,
+          73.920433
+        ],
+        [
+          18.557156,
+          73.922413
+        ],
+        [
+          18.558265,
+          73.924381
+        ],
+        [
+          18.561023,
+          73.926701
+        ],
+        [
+          18.563086,
+          73.928464
+        ],
+        [
+          18.563623,
+          73.929651
+        ],
+        [
+          18.565141,
+          73.930465
+        ],
+        [
+          18.565737,
+          73.931633
+        ],
+        [
+          18.567916,
+          73.932734
+        ],
+        [
+          18.569767,
+          73.934348
+        ],
+        [
+          18.571443,
+          73.935441
+        ],
+        [
+          18.574198,
+          73.936813
+        ],
+        [
+          18.57674,
+          73.938653
+        ],
+        [
+          18.577686,
+          73.940471
+        ],
+        [
+          18.58052,
+          73.940487
+        ],
+        [
+          18.581874,
+          73.942325
+        ],
+        [
+          18.584062,
+          73.943049
+        ],
+        [
+          18.586258,
+          73.944337
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 6.1182,
+        "zone_attempt_count": 1160.0,
+        "zone_primary_attempts": 1093.0,
+        "cell_area_km2": 116.8206,
+        "zone_attempt_density_per_km2": 9.9298,
+        "zone_primary_density_per_km2": 9.3562,
+        "route_stop_count": 7.0,
+        "route_planned_distance_km": 44.229,
+        "route_planned_duration_min": 755.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z186_739",
+        "centroid": [
+          18.5874,
+          73.9095
+        ],
+        "attempt_count": 1160,
+        "primary_attempts": 1093,
+        "primary_failure_rate": 0.1638,
+        "failure_rate": 0.1586,
+        "failure_lift": 0.9214,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT046184",
+      "order_id": "vlww430869622",
+      "route_id": "RTE00653",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-04-06T23:15:00",
+      "source_agent_id": "AGT0050",
+      "zone_id": "Z235_855",
+      "store": {
+        "lat": 23.39925,
+        "lon": 85.390464
+      },
+      "drop": {
+        "lat": 23.47925,
+        "lon": 85.470464
+      },
+      "distance_km": 12.0553,
+      "path_distance_km": 12.4036,
+      "duration_min": 110.0,
+      "route_stop_count": 4,
+      "planned_distance_km": 48.92,
+      "planned_duration_min": 345.0,
+      "point_count": 24,
+      "route": [
+        [
+          23.39925,
+          85.390464
+        ],
+        [
+          23.400794,
+          85.39339
+        ],
+        [
+          23.403154,
+          85.398241
+        ],
+        [
+          23.40582,
+          85.402079
+        ],
+        [
+          23.407928,
+          85.407438
+        ],
+        [
+          23.410419,
+          85.411106
+        ],
+        [
+          23.412959,
+          85.414652
+        ],
+        [
+          23.41619,
+          85.420593
+        ],
+        [
+          23.4209,
+          85.42559
+        ],
+        [
+          23.425354,
+          85.431259
+        ],
+        [
+          23.427839,
+          85.434114
+        ],
+        [
+          23.431442,
+          85.437993
+        ],
+        [
+          23.434788,
+          85.440997
+        ],
+        [
+          23.439871,
+          85.446349
+        ],
+        [
+          23.444264,
+          85.448746
+        ],
+        [
+          23.447115,
+          85.452311
+        ],
+        [
+          23.451268,
+          85.453821
+        ],
+        [
+          23.455571,
+          85.457573
+        ],
+        [
+          23.461406,
+          85.460478
+        ],
+        [
+          23.464298,
+          85.46203
+        ],
+        [
+          23.46764,
+          85.463462
+        ],
+        [
+          23.471565,
+          85.465796
+        ],
+        [
+          23.473869,
+          85.46742
+        ],
+        [
+          23.47925,
+          85.470464
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 12.0553,
+        "zone_attempt_count": 289.0,
+        "zone_primary_attempts": 262.0,
+        "cell_area_km2": 113.1223,
+        "zone_attempt_density_per_km2": 2.5548,
+        "zone_primary_density_per_km2": 2.3161,
+        "route_stop_count": 4.0,
+        "route_planned_distance_km": 48.92,
+        "route_planned_duration_min": 345.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z235_855",
+        "centroid": [
+          23.4904,
+          85.4655
+        ],
+        "attempt_count": 289,
+        "primary_attempts": 262,
+        "primary_failure_rate": 0.3053,
+        "failure_rate": 0.2907,
+        "failure_lift": 1.7179,
+        "hotspot_tier": "Critical",
+        "hotspot_rank": 4.0
+      }
+    },
+    {
+      "delivery_id": "ATT000598",
+      "order_id": "hnha006399231",
+      "route_id": "RTE02219",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-02-11T18:45:00",
+      "source_agent_id": "AGT0153",
+      "zone_id": "Z233_774",
+      "store": {
+        "lat": 23.266261,
+        "lon": 77.379605
+      },
+      "drop": {
+        "lat": 23.316261,
+        "lon": 77.429605
+      },
+      "distance_km": 7.5383,
+      "path_distance_km": 7.8731,
+      "duration_min": 95.0,
+      "route_stop_count": 2,
+      "planned_distance_km": 11.944,
+      "planned_duration_min": 190.0,
+      "point_count": 21,
+      "route": [
+        [
+          23.266261,
+          77.379605
+        ],
+        [
+          23.266942,
+          77.381851
+        ],
+        [
+          23.270524,
+          77.3862
+        ],
+        [
+          23.271972,
+          77.389093
+        ],
+        [
+          23.27316,
+          77.39184
+        ],
+        [
+          23.276259,
+          77.395821
+        ],
+        [
+          23.276549,
+          77.39852
+        ],
+        [
+          23.278332,
+          77.401328
+        ],
+        [
+          23.280356,
+          77.402208
+        ],
+        [
+          23.281895,
+          77.404501
+        ],
+        [
+          23.284611,
+          77.407551
+        ],
+        [
+          23.288014,
+          77.40979
+        ],
+        [
+          23.289903,
+          77.412618
+        ],
+        [
+          23.291185,
+          77.413991
+        ],
+        [
+          23.296297,
+          77.416969
+        ],
+        [
+          23.298271,
+          77.419236
+        ],
+        [
+          23.301339,
+          77.420981
+        ],
+        [
+          23.304781,
+          77.423469
+        ],
+        [
+          23.309017,
+          77.424853
+        ],
+        [
+          23.312428,
+          77.428547
+        ],
+        [
+          23.316261,
+          77.429605
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 7.5383,
+        "zone_attempt_count": 66.0,
+        "zone_primary_attempts": 61.0,
+        "cell_area_km2": 113.2894,
+        "zone_attempt_density_per_km2": 0.5826,
+        "zone_primary_density_per_km2": 0.5384,
+        "route_stop_count": 2.0,
+        "route_planned_distance_km": 11.944,
+        "route_planned_duration_min": 190.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z233_774",
+        "centroid": [
+          23.2844,
+          77.4317
+        ],
+        "attempt_count": 66,
+        "primary_attempts": 61,
+        "primary_failure_rate": 0.1148,
+        "failure_rate": 0.1061,
+        "failure_lift": 0.6456,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT021092",
+      "order_id": "himx737573318",
+      "route_id": "RTE02240",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-03-13T19:05:00",
+      "source_agent_id": "AGT0153",
+      "zone_id": "Z175_785",
+      "store": {
+        "lat": 17.430448,
+        "lon": 78.418213
+      },
+      "drop": {
+        "lat": 17.480448,
+        "lon": 78.468213
+      },
+      "distance_km": 7.6702,
+      "path_distance_km": 7.9176,
+      "duration_min": 85.0,
+      "route_stop_count": 10,
+      "planned_distance_km": 59.871,
+      "planned_duration_min": 995.0,
+      "point_count": 19,
+      "route": [
+        [
+          17.430448,
+          78.418213
+        ],
+        [
+          17.432598,
+          78.421665
+        ],
+        [
+          17.433609,
+          78.424613
+        ],
+        [
+          17.435018,
+          78.428463
+        ],
+        [
+          17.43853,
+          78.432233
+        ],
+        [
+          17.440995,
+          78.434796
+        ],
+        [
+          17.443028,
+          78.439366
+        ],
+        [
+          17.44534,
+          78.442583
+        ],
+        [
+          17.44889,
+          78.446079
+        ],
+        [
+          17.451823,
+          78.448344
+        ],
+        [
+          17.453035,
+          78.449848
+        ],
+        [
+          17.456579,
+          78.453472
+        ],
+        [
+          17.459831,
+          78.456331
+        ],
+        [
+          17.462449,
+          78.458136
+        ],
+        [
+          17.466648,
+          78.460926
+        ],
+        [
+          17.470858,
+          78.463534
+        ],
+        [
+          17.472048,
+          78.463478
+        ],
+        [
+          17.476609,
+          78.465764
+        ],
+        [
+          17.480448,
+          78.468213
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 7.6702,
+        "zone_attempt_count": 1243.0,
+        "zone_primary_attempts": 1182.0,
+        "cell_area_km2": 117.536,
+        "zone_attempt_density_per_km2": 10.5755,
+        "zone_primary_density_per_km2": 10.0565,
+        "route_stop_count": 10.0,
+        "route_planned_distance_km": 59.871,
+        "route_planned_duration_min": 995.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z175_785",
+        "centroid": [
+          17.5051,
+          78.4876
+        ],
+        "attempt_count": 1243,
+        "primary_attempts": 1182,
+        "primary_failure_rate": 0.1751,
+        "failure_rate": 0.177,
+        "failure_lift": 0.9853,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT046055",
+      "order_id": "ufvh685247998",
+      "route_id": "RTE02263",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-04-06T22:15:00",
+      "source_agent_id": "AGT0153",
+      "zone_id": "Z228_760",
+      "store": {
+        "lat": 22.651847,
+        "lon": 75.881991
+      },
+      "drop": {
+        "lat": 22.761847,
+        "lon": 75.991991
+      },
+      "distance_km": 16.6167,
+      "path_distance_km": 17.0615,
+      "duration_min": 100.0,
+      "route_stop_count": 4,
+      "planned_distance_km": 56.027,
+      "planned_duration_min": 590.0,
+      "point_count": 22,
+      "route": [
+        [
+          22.651847,
+          75.881991
+        ],
+        [
+          22.655907,
+          75.889244
+        ],
+        [
+          22.659546,
+          75.896563
+        ],
+        [
+          22.663958,
+          75.90299
+        ],
+        [
+          22.668693,
+          75.911777
+        ],
+        [
+          22.6711,
+          75.917114
+        ],
+        [
+          22.677589,
+          75.924268
+        ],
+        [
+          22.681241,
+          75.930425
+        ],
+        [
+          22.685149,
+          75.935668
+        ],
+        [
+          22.689771,
+          75.941321
+        ],
+        [
+          22.696657,
+          75.94699
+        ],
+        [
+          22.70034,
+          75.952509
+        ],
+        [
+          22.70735,
+          75.957681
+        ],
+        [
+          22.713911,
+          75.963925
+        ],
+        [
+          22.718913,
+          75.966696
+        ],
+        [
+          22.724238,
+          75.970312
+        ],
+        [
+          22.732443,
+          75.975592
+        ],
+        [
+          22.73845,
+          75.978791
+        ],
+        [
+          22.742072,
+          75.981399
+        ],
+        [
+          22.749717,
+          75.985682
+        ],
+        [
+          22.754177,
+          75.987619
+        ],
+        [
+          22.761847,
+          75.991991
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 16.6167,
+        "zone_attempt_count": 1007.0,
+        "zone_primary_attempts": 953.0,
+        "cell_area_km2": 113.7013,
+        "zone_attempt_density_per_km2": 8.8565,
+        "zone_primary_density_per_km2": 8.3816,
+        "route_stop_count": 4.0,
+        "route_planned_distance_km": 56.027,
+        "route_planned_duration_min": 590.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z228_760",
+        "centroid": [
+          22.8185,
+          75.9713
+        ],
+        "attempt_count": 1007,
+        "primary_attempts": 953,
+        "primary_failure_rate": 0.1784,
+        "failure_rate": 0.1797,
+        "failure_lift": 1.0036,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT000163",
+      "order_id": "ncut752604554",
+      "route_id": "RTE01293",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-02-11T10:15:00",
+      "source_agent_id": "AGT0098",
+      "zone_id": "Z265_803",
+      "store": {
+        "lat": 26.471529,
+        "lon": 80.313458
+      },
+      "drop": {
+        "lat": 26.491529,
+        "lon": 80.333458
+      },
+      "distance_km": 2.9811,
+      "path_distance_km": 3.5465,
+      "duration_min": 120.0,
+      "route_stop_count": 6,
+      "planned_distance_km": 42.794,
+      "planned_duration_min": 625.0,
+      "point_count": 26,
+      "route": [
+        [
+          26.471529,
+          80.313458
+        ],
+        [
+          26.471828,
+          80.314656
+        ],
+        [
+          26.471864,
+          80.314519
+        ],
+        [
+          26.473413,
+          80.315197
+        ],
+        [
+          26.47441,
+          80.317319
+        ],
+        [
+          26.474381,
+          80.319121
+        ],
+        [
+          26.474609,
+          80.319902
+        ],
+        [
+          26.475915,
+          80.320245
+        ],
+        [
+          26.475719,
+          80.321513
+        ],
+        [
+          26.477584,
+          80.322025
+        ],
+        [
+          26.477294,
+          80.322825
+        ],
+        [
+          26.478684,
+          80.323783
+        ],
+        [
+          26.479564,
+          80.324879
+        ],
+        [
+          26.480089,
+          80.325435
+        ],
+        [
+          26.480092,
+          80.326823
+        ],
+        [
+          26.482021,
+          80.326742
+        ],
+        [
+          26.482537,
+          80.328442
+        ],
+        [
+          26.483938,
+          80.328555
+        ],
+        [
+          26.484351,
+          80.329655
+        ],
+        [
+          26.48607,
+          80.330048
+        ],
+        [
+          26.487309,
+          80.331352
+        ],
+        [
+          26.488181,
+          80.331275
+        ],
+        [
+          26.489054,
+          80.332227
+        ],
+        [
+          26.490359,
+          80.332602
+        ],
+        [
+          26.490726,
+          80.333268
+        ],
+        [
+          26.491529,
+          80.333458
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 2.9811,
+        "zone_attempt_count": 98.0,
+        "zone_primary_attempts": 97.0,
+        "cell_area_km2": 110.4523,
+        "zone_attempt_density_per_km2": 0.8873,
+        "zone_primary_density_per_km2": 0.8782,
+        "route_stop_count": 6.0,
+        "route_planned_distance_km": 42.794,
+        "route_planned_duration_min": 625.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z265_803",
+        "centroid": [
+          26.5001,
+          80.3346
+        ],
+        "attempt_count": 98,
+        "primary_attempts": 97,
+        "primary_failure_rate": 0.0619,
+        "failure_rate": 0.0612,
+        "failure_lift": 0.348,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT023564",
+      "order_id": "cvae649191225",
+      "route_id": "RTE01315",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-03-15T21:55:00",
+      "source_agent_id": "AGT0098",
+      "zone_id": "Z234_854",
+      "store": {
+        "lat": 23.374878,
+        "lon": 85.335739
+      },
+      "drop": {
+        "lat": 23.404878,
+        "lon": 85.365739
+      },
+      "distance_km": 4.5215,
+      "path_distance_km": 4.8898,
+      "duration_min": 100.0,
+      "route_stop_count": 5,
+      "planned_distance_km": 39.897,
+      "planned_duration_min": 640.0,
+      "point_count": 22,
+      "route": [
+        [
+          23.374878,
+          85.335739
+        ],
+        [
+          23.37582,
+          85.338147
+        ],
+        [
+          23.377655,
+          85.339726
+        ],
+        [
+          23.377663,
+          85.342126
+        ],
+        [
+          23.380202,
+          85.344016
+        ],
+        [
+          23.380763,
+          85.346855
+        ],
+        [
+          23.382491,
+          85.3476
+        ],
+        [
+          23.38282,
+          85.348756
+        ],
+        [
+          23.383908,
+          85.350834
+        ],
+        [
+          23.385829,
+          85.351875
+        ],
+        [
+          23.387532,
+          85.353843
+        ],
+        [
+          23.387375,
+          85.354629
+        ],
+        [
+          23.389658,
+          85.356476
+        ],
+        [
+          23.39168,
+          85.357354
+        ],
+        [
+          23.393391,
+          85.359341
+        ],
+        [
+          23.394216,
+          85.360185
+        ],
+        [
+          23.39547,
+          85.360917
+        ],
+        [
+          23.398103,
+          85.362407
+        ],
+        [
+          23.398018,
+          85.362812
+        ],
+        [
+          23.401359,
+          85.363823
+        ],
+        [
+          23.403277,
+          85.364846
+        ],
+        [
+          23.404878,
+          85.365739
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 4.5215,
+        "zone_attempt_count": 1480.0,
+        "zone_primary_attempts": 1409.0,
+        "cell_area_km2": 113.206,
+        "zone_attempt_density_per_km2": 13.0735,
+        "zone_primary_density_per_km2": 12.4463,
+        "route_stop_count": 5.0,
+        "route_planned_distance_km": 39.897,
+        "route_planned_duration_min": 640.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z234_854",
+        "centroid": [
+          23.4161,
+          85.3866
+        ],
+        "attempt_count": 1480,
+        "primary_attempts": 1409,
+        "primary_failure_rate": 0.1356,
+        "failure_rate": 0.1331,
+        "failure_lift": 0.7626,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT046077",
+      "order_id": "vxux462741477",
+      "route_id": "RTE01337",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-04-06T22:25:00",
+      "source_agent_id": "AGT0098",
+      "zone_id": "Z132_803",
+      "store": {
+        "lat": 13.091809,
+        "lon": 80.219104
+      },
+      "drop": {
+        "lat": 13.221809,
+        "lon": 80.349104
+      },
+      "distance_km": 20.1368,
+      "path_distance_km": 20.6291,
+      "duration_min": 75.0,
+      "route_stop_count": 4,
+      "planned_distance_km": 60.588,
+      "planned_duration_min": 444.0,
+      "point_count": 17,
+      "route": [
+        [
+          13.091809,
+          80.219104
+        ],
+        [
+          13.096491,
+          80.227278
+        ],
+        [
+          13.103063,
+          80.239365
+        ],
+        [
+          13.10745,
+          80.248883
+        ],
+        [
+          13.112478,
+          80.255519
+        ],
+        [
+          13.11994,
+          80.267517
+        ],
+        [
+          13.128348,
+          80.278375
+        ],
+        [
+          13.13467,
+          80.285902
+        ],
+        [
+          13.14032,
+          80.293341
+        ],
+        [
+          13.148245,
+          80.3007
+        ],
+        [
+          13.155728,
+          80.307892
+        ],
+        [
+          13.166464,
+          80.31599
+        ],
+        [
+          13.177871,
+          80.324639
+        ],
+        [
+          13.189432,
+          80.331396
+        ],
+        [
+          13.198393,
+          80.337438
+        ],
+        [
+          13.212278,
+          80.344572
+        ],
+        [
+          13.221809,
+          80.349104
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 20.1368,
+        "zone_attempt_count": 274.0,
+        "zone_primary_attempts": 253.0,
+        "cell_area_km2": 119.9222,
+        "zone_attempt_density_per_km2": 2.2848,
+        "zone_primary_density_per_km2": 2.1097,
+        "route_stop_count": 4.0,
+        "route_planned_distance_km": 60.588,
+        "route_planned_duration_min": 444.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z132_803",
+        "centroid": [
+          13.1689,
+          80.3185
+        ],
+        "attempt_count": 274,
+        "primary_attempts": 253,
+        "primary_failure_rate": 0.2055,
+        "failure_rate": 0.1934,
+        "failure_lift": 1.1563,
+        "hotspot_tier": "High",
+        "hotspot_rank": 35.0
+      }
+    },
+    {
+      "delivery_id": "ATT000002",
+      "order_id": "znbr904768498",
+      "route_id": "RTE04333",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-02-11T00:05:00",
+      "source_agent_id": "AGT0296",
+      "zone_id": "Z309_759",
+      "store": {
+        "lat": 30.893081,
+        "lon": 75.821495
+      },
+      "drop": {
+        "lat": 30.943081,
+        "lon": 75.871495
+      },
+      "distance_km": 7.3192,
+      "path_distance_km": 7.5126,
+      "duration_min": 60.0,
+      "route_stop_count": 3,
+      "planned_distance_km": 24.139,
+      "planned_duration_min": 215.0,
+      "point_count": 14,
+      "route": [
+        [
+          30.893081,
+          75.821495
+        ],
+        [
+          30.89599,
+          75.825297
+        ],
+        [
+          30.899117,
+          75.831229
+        ],
+        [
+          30.901281,
+          75.835967
+        ],
+        [
+          30.903886,
+          75.840194
+        ],
+        [
+          30.90761,
+          75.845665
+        ],
+        [
+          30.911977,
+          75.848778
+        ],
+        [
+          30.915819,
+          75.852694
+        ],
+        [
+          30.920487,
+          75.857935
+        ],
+        [
+          30.925092,
+          75.860594
+        ],
+        [
+          30.928704,
+          75.863122
+        ],
+        [
+          30.93172,
+          75.865675
+        ],
+        [
+          30.938013,
+          75.868496
+        ],
+        [
+          30.943081,
+          75.871495
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 7.3192,
+        "zone_attempt_count": 146.0,
+        "zone_primary_attempts": 137.0,
+        "cell_area_km2": 105.9937,
+        "zone_attempt_density_per_km2": 1.3774,
+        "zone_primary_density_per_km2": 1.2925,
+        "route_stop_count": 3.0,
+        "route_planned_distance_km": 24.139,
+        "route_planned_duration_min": 215.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z309_759",
+        "centroid": [
+          30.9338,
+          75.8645
+        ],
+        "attempt_count": 146,
+        "primary_attempts": 137,
+        "primary_failure_rate": 0.1241,
+        "failure_rate": 0.1164,
+        "failure_lift": 0.6981,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT023531",
+      "order_id": "ufgk100885482",
+      "route_id": "RTE04354",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-03-15T21:30:00",
+      "source_agent_id": "AGT0296",
+      "zone_id": "Z228_759",
+      "store": {
+        "lat": 22.761593,
+        "lon": 75.886362
+      },
+      "drop": {
+        "lat": 22.811593,
+        "lon": 75.936362
+      },
+      "distance_km": 7.5511,
+      "path_distance_km": 7.9127,
+      "duration_min": 130.0,
+      "route_stop_count": 6,
+      "planned_distance_km": 27.716,
+      "planned_duration_min": 550.0,
+      "point_count": 28,
+      "route": [
+        [
+          22.761593,
+          75.886362
+        ],
+        [
+          22.762016,
+          75.888234
+        ],
+        [
+          22.764484,
+          75.889604
+        ],
+        [
+          22.764857,
+          75.892843
+        ],
+        [
+          22.76598,
+          75.893787
+        ],
+        [
+          22.767713,
+          75.898342
+        ],
+        [
+          22.768897,
+          75.900341
+        ],
+        [
+          22.770143,
+          75.901998
+        ],
+        [
+          22.772581,
+          75.904448
+        ],
+        [
+          22.773619,
+          75.906513
+        ],
+        [
+          22.775525,
+          75.909597
+        ],
+        [
+          22.777378,
+          75.911262
+        ],
+        [
+          22.778634,
+          75.912261
+        ],
+        [
+          22.779617,
+          75.913891
+        ],
+        [
+          22.780438,
+          75.915595
+        ],
+        [
+          22.782273,
+          75.916825
+        ],
+        [
+          22.784559,
+          75.918649
+        ],
+        [
+          22.787514,
+          75.921416
+        ],
+        [
+          22.789673,
+          75.923438
+        ],
+        [
+          22.790744,
+          75.925239
+        ],
+        [
+          22.793364,
+          75.926218
+        ],
+        [
+          22.796139,
+          75.927748
+        ],
+        [
+          22.79832,
+          75.928585
+        ],
+        [
+          22.799707,
+          75.929861
+        ],
+        [
+          22.802325,
+          75.931691
+        ],
+        [
+          22.805396,
+          75.932936
+        ],
+        [
+          22.809629,
+          75.935686
+        ],
+        [
+          22.811593,
+          75.936362
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 7.5511,
+        "zone_attempt_count": 1326.0,
+        "zone_primary_attempts": 1260.0,
+        "cell_area_km2": 113.7013,
+        "zone_attempt_density_per_km2": 11.6621,
+        "zone_primary_density_per_km2": 11.0817,
+        "route_stop_count": 6.0,
+        "route_planned_distance_km": 27.716,
+        "route_planned_duration_min": 550.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z228_759",
+        "centroid": [
+          22.781,
+          75.9248
+        ],
+        "attempt_count": 1326,
+        "primary_attempts": 1260,
+        "primary_failure_rate": 0.1659,
+        "failure_rate": 0.1621,
+        "failure_lift": 0.9332,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT046088",
+      "order_id": "yaue108947085",
+      "route_id": "RTE04375",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-04-06T22:30:00",
+      "source_agent_id": "AGT0296",
+      "zone_id": "Z229_760",
+      "store": {
+        "lat": 22.753839,
+        "lon": 75.897429
+      },
+      "drop": {
+        "lat": 22.863838,
+        "lon": 76.007429
+      },
+      "distance_km": 16.611,
+      "path_distance_km": 16.975,
+      "duration_min": 27.0,
+      "route_stop_count": 4,
+      "planned_distance_km": 57.102,
+      "planned_duration_min": 379.0,
+      "point_count": 7,
+      "route": [
+        [
+          22.753839,
+          75.897429
+        ],
+        [
+          22.767917,
+          75.921864
+        ],
+        [
+          22.779806,
+          75.940922
+        ],
+        [
+          22.794325,
+          75.958712
+        ],
+        [
+          22.818208,
+          75.980482
+        ],
+        [
+          22.835328,
+          75.99188
+        ],
+        [
+          22.863838,
+          76.007429
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 16.611,
+        "zone_attempt_count": 502.0,
+        "zone_primary_attempts": 465.0,
+        "cell_area_km2": 113.6196,
+        "zone_attempt_density_per_km2": 4.4183,
+        "zone_primary_density_per_km2": 4.0926,
+        "route_stop_count": 4.0,
+        "route_planned_distance_km": 57.102,
+        "route_planned_duration_min": 379.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z229_760",
+        "centroid": [
+          22.867,
+          76.0093
+        ],
+        "attempt_count": 502,
+        "primary_attempts": 465,
+        "primary_failure_rate": 0.2086,
+        "failure_rate": 0.2032,
+        "failure_lift": 1.1736,
+        "hotspot_tier": "High",
+        "hotspot_rank": 28.0
+      }
+    },
+    {
+      "delivery_id": "ATT000813",
+      "order_id": "eovv121821020",
+      "route_id": "RTE03750",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-02-11T22:00:00",
+      "source_agent_id": "AGT0252",
+      "zone_id": "Z265_804",
+      "store": {
+        "lat": 26.479108,
+        "lon": 80.315042
+      },
+      "drop": {
+        "lat": 26.539108,
+        "lon": 80.375042
+      },
+      "distance_km": 8.9423,
+      "path_distance_km": 9.2609,
+      "duration_min": 150.0,
+      "route_stop_count": 1,
+      "planned_distance_km": 8.953,
+      "planned_duration_min": 150.0,
+      "point_count": 30,
+      "route": [
+        [
+          26.479108,
+          80.315042
+        ],
+        [
+          26.480537,
+          80.318018
+        ],
+        [
+          26.481853,
+          80.320132
+        ],
+        [
+          26.483451,
+          80.322311
+        ],
+        [
+          26.484473,
+          80.325411
+        ],
+        [
+          26.485615,
+          80.327455
+        ],
+        [
+          26.487842,
+          80.330793
+        ],
+        [
+          26.488855,
+          80.332572
+        ],
+        [
+          26.490429,
+          80.334801
+        ],
+        [
+          26.491355,
+          80.337293
+        ],
+        [
+          26.493678,
+          80.338633
+        ],
+        [
+          26.494257,
+          80.340541
+        ],
+        [
+          26.496138,
+          80.342166
+        ],
+        [
+          26.498623,
+          80.344703
+        ],
+        [
+          26.499985,
+          80.347579
+        ],
+        [
+          26.501986,
+          80.349603
+        ],
+        [
+          26.505178,
+          80.352805
+        ],
+        [
+          26.506669,
+          80.353701
+        ],
+        [
+          26.509822,
+          80.35611
+        ],
+        [
+          26.511238,
+          80.357082
+        ],
+        [
+          26.514328,
+          80.36006
+        ],
+        [
+          26.517531,
+          80.362511
+        ],
+        [
+          26.519931,
+          80.365122
+        ],
+        [
+          26.523749,
+          80.366528
+        ],
+        [
+          26.526485,
+          80.367603
+        ],
+        [
+          26.527285,
+          80.368619
+        ],
+        [
+          26.530636,
+          80.370525
+        ],
+        [
+          26.533833,
+          80.372618
+        ],
+        [
+          26.536582,
+          80.37378
+        ],
+        [
+          26.539108,
+          80.375042
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 8.9423,
+        "zone_attempt_count": 264.0,
+        "zone_primary_attempts": 248.0,
+        "cell_area_km2": 110.4523,
+        "zone_attempt_density_per_km2": 2.3902,
+        "zone_primary_density_per_km2": 2.2453,
+        "route_stop_count": 1.0,
+        "route_planned_distance_km": 8.953,
+        "route_planned_duration_min": 150.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z265_804",
+        "centroid": [
+          26.521,
+          80.3835
+        ],
+        "attempt_count": 264,
+        "primary_attempts": 248,
+        "primary_failure_rate": 0.2258,
+        "failure_rate": 0.2197,
+        "failure_lift": 1.2704,
+        "hotspot_tier": "High",
+        "hotspot_rank": 22.0
+      }
+    },
+    {
+      "delivery_id": "ATT020990",
+      "order_id": "rsew201569731",
+      "route_id": "RTE03770",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-03-13T18:00:00",
+      "source_agent_id": "AGT0252",
+      "zone_id": "Z269_759",
+      "store": {
+        "lat": 26.849596,
+        "lon": 75.800512
+      },
+      "drop": {
+        "lat": 26.909596,
+        "lon": 75.860512
+      },
+      "distance_km": 8.9296,
+      "path_distance_km": 9.1451,
+      "duration_min": 55.0,
+      "route_stop_count": 4,
+      "planned_distance_km": 18.22,
+      "planned_duration_min": 345.0,
+      "point_count": 13,
+      "route": [
+        [
+          26.849596,
+          75.800512
+        ],
+        [
+          26.853305,
+          75.809344
+        ],
+        [
+          26.858019,
+          75.814801
+        ],
+        [
+          26.862887,
+          75.822639
+        ],
+        [
+          26.86723,
+          75.828592
+        ],
+        [
+          26.872032,
+          75.833585
+        ],
+        [
+          26.875493,
+          75.837147
+        ],
+        [
+          26.881999,
+          75.843264
+        ],
+        [
+          26.885635,
+          75.846359
+        ],
+        [
+          26.891632,
+          75.850853
+        ],
+        [
+          26.895542,
+          75.85341
+        ],
+        [
+          26.903083,
+          75.856824
+        ],
+        [
+          26.909596,
+          75.860512
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 8.9296,
+        "zone_attempt_count": 255.0,
+        "zone_primary_attempts": 233.0,
+        "cell_area_km2": 110.0735,
+        "zone_attempt_density_per_km2": 2.3166,
+        "zone_primary_density_per_km2": 2.1168,
+        "route_stop_count": 4.0,
+        "route_planned_distance_km": 18.22,
+        "route_planned_duration_min": 345.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z269_759",
+        "centroid": [
+          26.919,
+          75.8735
+        ],
+        "attempt_count": 255,
+        "primary_attempts": 233,
+        "primary_failure_rate": 0.2876,
+        "failure_rate": 0.2863,
+        "failure_lift": 1.6178,
+        "hotspot_tier": "Critical",
+        "hotspot_rank": 10.0
+      }
+    },
+    {
+      "delivery_id": "ATT046294",
+      "order_id": "euof253280082",
+      "route_id": "RTE03793",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-04-07T00:00:00",
+      "source_agent_id": "AGT0252",
+      "zone_id": "Z124_767",
+      "store": {
+        "lat": 12.284747,
+        "lon": 76.625861
+      },
+      "drop": {
+        "lat": 12.364747,
+        "lon": 76.705861
+      },
+      "distance_km": 12.4113,
+      "path_distance_km": 12.7603,
+      "duration_min": 120.0,
+      "route_stop_count": 1,
+      "planned_distance_km": 12.436,
+      "planned_duration_min": 120.0,
+      "point_count": 26,
+      "route": [
+        [
+          12.284747,
+          76.625861
+        ],
+        [
+          12.286272,
+          76.629186
+        ],
+        [
+          12.289393,
+          76.634531
+        ],
+        [
+          12.292148,
+          76.639717
+        ],
+        [
+          12.294576,
+          76.644875
+        ],
+        [
+          12.297844,
+          76.649386
+        ],
+        [
+          12.30009,
+          76.65284
+        ],
+        [
+          12.30368,
+          76.657718
+        ],
+        [
+          12.307099,
+          76.662779
+        ],
+        [
+          12.310279,
+          76.665426
+        ],
+        [
+          12.312203,
+          76.668153
+        ],
+        [
+          12.316377,
+          76.672567
+        ],
+        [
+          12.319465,
+          76.675847
+        ],
+        [
+          12.321408,
+          76.678443
+        ],
+        [
+          12.324129,
+          76.680388
+        ],
+        [
+          12.32822,
+          76.683536
+        ],
+        [
+          12.332482,
+          76.686899
+        ],
+        [
+          12.334349,
+          76.689377
+        ],
+        [
+          12.337957,
+          76.690632
+        ],
+        [
+          12.341181,
+          76.692872
+        ],
+        [
+          12.346526,
+          76.695672
+        ],
+        [
+          12.348814,
+          76.697462
+        ],
+        [
+          12.353301,
+          76.699795
+        ],
+        [
+          12.356019,
+          76.701499
+        ],
+        [
+          12.361148,
+          76.704032
+        ],
+        [
+          12.364747,
+          76.705861
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 12.4113,
+        "zone_attempt_count": 1804.0,
+        "zone_primary_attempts": 1661.0,
+        "cell_area_km2": 120.2936,
+        "zone_attempt_density_per_km2": 14.9966,
+        "zone_primary_density_per_km2": 13.8079,
+        "route_stop_count": 1.0,
+        "route_planned_distance_km": 12.436,
+        "route_planned_duration_min": 120.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z124_767",
+        "centroid": [
+          12.3909,
+          76.6986
+        ],
+        "attempt_count": 1804,
+        "primary_attempts": 1661,
+        "primary_failure_rate": 0.2264,
+        "failure_rate": 0.2162,
+        "failure_lift": 1.2736,
+        "hotspot_tier": "High",
+        "hotspot_rank": 6.0
+      }
+    },
+    {
+      "delivery_id": "ATT000107",
+      "order_id": "iugd791534269",
+      "route_id": "RTE05233",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-02-11T09:40:00",
+      "source_agent_id": "AGT0351",
+      "zone_id": "Z100_763",
+      "store": {
+        "lat": 10.027364,
+        "lon": 76.308258
+      },
+      "drop": {
+        "lat": 10.037364,
+        "lon": 76.318258
+      },
+      "distance_km": 1.5573,
+      "path_distance_km": 2.1983,
+      "duration_min": 95.0,
+      "route_stop_count": 3,
+      "planned_distance_km": 10.585,
+      "planned_duration_min": 325.0,
+      "point_count": 21,
+      "route": [
+        [
+          10.027364,
+          76.308258
+        ],
+        [
+          10.027813,
+          76.309165
+        ],
+        [
+          10.028309,
+          76.309799
+        ],
+        [
+          10.028579,
+          76.310197
+        ],
+        [
+          10.028232,
+          76.311574
+        ],
+        [
+          10.028273,
+          76.311253
+        ],
+        [
+          10.028753,
+          76.311876
+        ],
+        [
+          10.030145,
+          76.312346
+        ],
+        [
+          10.030215,
+          76.313087
+        ],
+        [
+          10.030621,
+          76.313965
+        ],
+        [
+          10.031083,
+          76.313878
+        ],
+        [
+          10.031941,
+          76.314873
+        ],
+        [
+          10.032897,
+          76.31536
+        ],
+        [
+          10.032642,
+          76.315039
+        ],
+        [
+          10.033217,
+          76.315518
+        ],
+        [
+          10.03442,
+          76.316424
+        ],
+        [
+          10.034755,
+          76.317461
+        ],
+        [
+          10.034991,
+          76.317831
+        ],
+        [
+          10.036277,
+          76.315976
+        ],
+        [
+          10.036899,
+          76.318039
+        ],
+        [
+          10.037364,
+          76.318258
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 1.5573,
+        "zone_attempt_count": 240.0,
+        "zone_primary_attempts": 229.0,
+        "cell_area_km2": 121.2697,
+        "zone_attempt_density_per_km2": 1.9791,
+        "zone_primary_density_per_km2": 1.8884,
+        "route_stop_count": 3.0,
+        "route_planned_distance_km": 10.585,
+        "route_planned_duration_min": 325.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z100_763",
+        "centroid": [
+          10.014,
+          76.3202
+        ],
+        "attempt_count": 240,
+        "primary_attempts": 229,
+        "primary_failure_rate": 0.1485,
+        "failure_rate": 0.1458,
+        "failure_lift": 0.8353,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT021163",
+      "order_id": "ggxj156809334",
+      "route_id": "RTE05253",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-03-13T19:55:00",
+      "source_agent_id": "AGT0351",
+      "zone_id": "Z130_777",
+      "store": {
+        "lat": 12.979166,
+        "lon": 77.640709
+      },
+      "drop": {
+        "lat": 13.039166,
+        "lon": 77.700709
+      },
+      "distance_km": 9.2966,
+      "path_distance_km": 9.5915,
+      "duration_min": 75.0,
+      "route_stop_count": 8,
+      "planned_distance_km": 51.972,
+      "planned_duration_min": 695.0,
+      "point_count": 17,
+      "route": [
+        [
+          12.979166,
+          77.640709
+        ],
+        [
+          12.983459,
+          77.647338
+        ],
+        [
+          12.985745,
+          77.653368
+        ],
+        [
+          12.988694,
+          77.658304
+        ],
+        [
+          12.991742,
+          77.662842
+        ],
+        [
+          12.994874,
+          77.666006
+        ],
+        [
+          12.997393,
+          77.671092
+        ],
+        [
+          13.000104,
+          77.673279
+        ],
+        [
+          13.005524,
+          77.678733
+        ],
+        [
+          13.008295,
+          77.682209
+        ],
+        [
+          13.013251,
+          77.686142
+        ],
+        [
+          13.020089,
+          77.68983
+        ],
+        [
+          13.023118,
+          77.692617
+        ],
+        [
+          13.027026,
+          77.693981
+        ],
+        [
+          13.03101,
+          77.696208
+        ],
+        [
+          13.03482,
+          77.69815
+        ],
+        [
+          13.039166,
+          77.700709
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 9.2966,
+        "zone_attempt_count": 1642.0,
+        "zone_primary_attempts": 1539.0,
+        "cell_area_km2": 120.0172,
+        "zone_attempt_density_per_km2": 13.6814,
+        "zone_primary_density_per_km2": 12.8232,
+        "route_stop_count": 8.0,
+        "route_planned_distance_km": 51.972,
+        "route_planned_duration_min": 695.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z130_777",
+        "centroid": [
+          13.0069,
+          77.6908
+        ],
+        "attempt_count": 1642,
+        "primary_attempts": 1539,
+        "primary_failure_rate": 0.1975,
+        "failure_rate": 0.1961,
+        "failure_lift": 1.1113,
+        "hotspot_tier": "Watch",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT046247",
+      "order_id": "bcel414115847",
+      "route_id": "RTE05275",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-04-06T23:45:00",
+      "source_agent_id": "AGT0351",
+      "zone_id": "Z228_760",
+      "store": {
+        "lat": 22.732225,
+        "lon": 75.874765
+      },
+      "drop": {
+        "lat": 22.822225,
+        "lon": 75.964765
+      },
+      "distance_km": 13.5923,
+      "path_distance_km": 13.966,
+      "duration_min": 125.0,
+      "route_stop_count": 3,
+      "planned_distance_km": 44.235,
+      "planned_duration_min": 355.0,
+      "point_count": 27,
+      "route": [
+        [
+          22.732225,
+          75.874765
+        ],
+        [
+          22.734803,
+          75.880638
+        ],
+        [
+          22.737477,
+          75.883631
+        ],
+        [
+          22.739554,
+          75.88943
+        ],
+        [
+          22.741861,
+          75.892799
+        ],
+        [
+          22.744038,
+          75.896342
+        ],
+        [
+          22.747763,
+          75.902422
+        ],
+        [
+          22.750719,
+          75.906253
+        ],
+        [
+          22.751892,
+          75.90862
+        ],
+        [
+          22.755004,
+          75.911765
+        ],
+        [
+          22.757201,
+          75.915961
+        ],
+        [
+          22.759562,
+          75.917822
+        ],
+        [
+          22.762762,
+          75.922284
+        ],
+        [
+          22.766487,
+          75.926566
+        ],
+        [
+          22.769354,
+          75.929502
+        ],
+        [
+          22.771821,
+          75.93175
+        ],
+        [
+          22.775185,
+          75.934881
+        ],
+        [
+          22.780505,
+          75.938992
+        ],
+        [
+          22.785513,
+          75.942384
+        ],
+        [
+          22.790298,
+          75.946283
+        ],
+        [
+          22.795383,
+          75.949439
+        ],
+        [
+          22.801183,
+          75.953011
+        ],
+        [
+          22.805194,
+          75.956006
+        ],
+        [
+          22.810595,
+          75.959072
+        ],
+        [
+          22.813517,
+          75.959915
+        ],
+        [
+          22.818185,
+          75.962584
+        ],
+        [
+          22.822225,
+          75.964765
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 13.5923,
+        "zone_attempt_count": 1007.0,
+        "zone_primary_attempts": 953.0,
+        "cell_area_km2": 113.7013,
+        "zone_attempt_density_per_km2": 8.8565,
+        "zone_primary_density_per_km2": 8.3816,
+        "route_stop_count": 3.0,
+        "route_planned_distance_km": 44.235,
+        "route_planned_duration_min": 355.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z228_760",
+        "centroid": [
+          22.8185,
+          75.9713
+        ],
+        "attempt_count": 1007,
+        "primary_attempts": 953,
+        "primary_failure_rate": 0.1784,
+        "failure_rate": 0.1797,
+        "failure_lift": 1.0036,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT000114",
+      "order_id": "sadi419274790",
+      "route_id": "RTE00551",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-02-11T09:45:00",
+      "source_agent_id": "AGT0048",
+      "zone_id": "Z265_803",
+      "store": {
+        "lat": 26.49095,
+        "lon": 80.318656
+      },
+      "drop": {
+        "lat": 26.50095,
+        "lon": 80.328656
+      },
+      "distance_km": 1.4905,
+      "path_distance_km": 2.0506,
+      "duration_min": 70.0,
+      "route_stop_count": 3,
+      "planned_distance_km": 14.871,
+      "planned_duration_min": 220.0,
+      "point_count": 16,
+      "route": [
+        [
+          26.49095,
+          80.318656
+        ],
+        [
+          26.49214,
+          80.319853
+        ],
+        [
+          26.491039,
+          80.320552
+        ],
+        [
+          26.492885,
+          80.321179
+        ],
+        [
+          26.492556,
+          80.321764
+        ],
+        [
+          26.494162,
+          80.323302
+        ],
+        [
+          26.494783,
+          80.323707
+        ],
+        [
+          26.494667,
+          80.324162
+        ],
+        [
+          26.495534,
+          80.32548
+        ],
+        [
+          26.495903,
+          80.325473
+        ],
+        [
+          26.497183,
+          80.326793
+        ],
+        [
+          26.497811,
+          80.327133
+        ],
+        [
+          26.499157,
+          80.327605
+        ],
+        [
+          26.498177,
+          80.327226
+        ],
+        [
+          26.500004,
+          80.328415
+        ],
+        [
+          26.50095,
+          80.328656
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 1.4905,
+        "zone_attempt_count": 98.0,
+        "zone_primary_attempts": 97.0,
+        "cell_area_km2": 110.4523,
+        "zone_attempt_density_per_km2": 0.8873,
+        "zone_primary_density_per_km2": 0.8782,
+        "route_stop_count": 3.0,
+        "route_planned_distance_km": 14.871,
+        "route_planned_duration_min": 220.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z265_803",
+        "centroid": [
+          26.5001,
+          80.3346
+        ],
+        "attempt_count": 98,
+        "primary_attempts": 97,
+        "primary_failure_rate": 0.0619,
+        "failure_rate": 0.0612,
+        "failure_lift": 0.348,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT025774",
+      "order_id": "xheu788892771",
+      "route_id": "RTE00573",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-03-17T22:25:00",
+      "source_agent_id": "AGT0048",
+      "zone_id": "Z224_732",
+      "store": {
+        "lat": 22.311358,
+        "lon": 73.164798
+      },
+      "drop": {
+        "lat": 22.361358,
+        "lon": 73.214798
+      },
+      "distance_km": 7.5622,
+      "path_distance_km": 7.7861,
+      "duration_min": 90.0,
+      "route_stop_count": 8,
+      "planned_distance_km": 35.474,
+      "planned_duration_min": 628.0,
+      "point_count": 20,
+      "route": [
+        [
+          22.311358,
+          73.164798
+        ],
+        [
+          22.31401,
+          73.169049
+        ],
+        [
+          22.315181,
+          73.171405
+        ],
+        [
+          22.317538,
+          73.176054
+        ],
+        [
+          22.3194,
+          73.17852
+        ],
+        [
+          22.321402,
+          73.182155
+        ],
+        [
+          22.323466,
+          73.185855
+        ],
+        [
+          22.326573,
+          73.189489
+        ],
+        [
+          22.328703,
+          73.192367
+        ],
+        [
+          22.331645,
+          73.194272
+        ],
+        [
+          22.332633,
+          73.195986
+        ],
+        [
+          22.336404,
+          73.198899
+        ],
+        [
+          22.339873,
+          73.201332
+        ],
+        [
+          22.342932,
+          73.204204
+        ],
+        [
+          22.34556,
+          73.205991
+        ],
+        [
+          22.349233,
+          73.208278
+        ],
+        [
+          22.351627,
+          73.210546
+        ],
+        [
+          22.355214,
+          73.211942
+        ],
+        [
+          22.357488,
+          73.213258
+        ],
+        [
+          22.361358,
+          73.214798
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 7.5622,
+        "zone_attempt_count": 694.0,
+        "zone_primary_attempts": 665.0,
+        "cell_area_km2": 114.0246,
+        "zone_attempt_density_per_km2": 6.0864,
+        "zone_primary_density_per_km2": 5.8321,
+        "route_stop_count": 8.0,
+        "route_planned_distance_km": 35.474,
+        "route_planned_duration_min": 628.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z224_732",
+        "centroid": [
+          22.3722,
+          73.2272
+        ],
+        "attempt_count": 694,
+        "primary_attempts": 665,
+        "primary_failure_rate": 0.1338,
+        "failure_rate": 0.1311,
+        "failure_lift": 0.753,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT046060",
+      "order_id": "ifpf345135993",
+      "route_id": "RTE00592",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-04-06T22:20:00",
+      "source_agent_id": "AGT0048",
+      "zone_id": "Z227_760",
+      "store": {
+        "lat": 22.651847,
+        "lon": 75.881991
+      },
+      "drop": {
+        "lat": 22.731847,
+        "lon": 75.961991
+      },
+      "distance_km": 12.0855,
+      "path_distance_km": 12.4074,
+      "duration_min": 90.0,
+      "route_stop_count": 2,
+      "planned_distance_km": 26.125,
+      "planned_duration_min": 170.0,
+      "point_count": 20,
+      "route": [
+        [
+          22.651847,
+          75.881991
+        ],
+        [
+          22.653734,
+          75.887426
+        ],
+        [
+          22.657237,
+          75.892499
+        ],
+        [
+          22.659857,
+          75.897934
+        ],
+        [
+          22.662207,
+          75.901574
+        ],
+        [
+          22.665709,
+          75.905824
+        ],
+        [
+          22.66951,
+          75.911002
+        ],
+        [
+          22.673302,
+          75.916966
+        ],
+        [
+          22.676816,
+          75.922186
+        ],
+        [
+          22.682812,
+          75.928077
+        ],
+        [
+          22.685957,
+          75.932277
+        ],
+        [
+          22.691264,
+          75.937096
+        ],
+        [
+          22.696873,
+          75.940567
+        ],
+        [
+          22.700642,
+          75.943639
+        ],
+        [
+          22.706117,
+          75.947817
+        ],
+        [
+          22.711518,
+          75.951045
+        ],
+        [
+          22.717244,
+          75.95464
+        ],
+        [
+          22.722684,
+          75.957089
+        ],
+        [
+          22.725995,
+          75.958974
+        ],
+        [
+          22.731847,
+          75.961991
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 12.0855,
+        "zone_attempt_count": 51.0,
+        "zone_primary_attempts": 48.0,
+        "cell_area_km2": 113.7826,
+        "zone_attempt_density_per_km2": 0.4482,
+        "zone_primary_density_per_km2": 0.4219,
+        "route_stop_count": 2.0,
+        "route_planned_distance_km": 26.125,
+        "route_planned_duration_min": 170.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z227_760",
+        "centroid": [
+          22.7315,
+          75.9616
+        ],
+        "attempt_count": 51,
+        "primary_attempts": 48,
+        "primary_failure_rate": 0.125,
+        "failure_rate": 0.1373,
+        "failure_lift": 0.7033,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT001300",
+      "order_id": "xwys155163862",
+      "route_id": "RTE00481",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-02-12T20:00:00",
+      "source_agent_id": "AGT0046",
+      "zone_id": "Z266_805",
+      "store": {
+        "lat": 26.47775,
+        "lon": 80.351569
+      },
+      "drop": {
+        "lat": 26.60775,
+        "lon": 80.481569
+      },
+      "distance_km": 19.3724,
+      "path_distance_km": 19.871,
+      "duration_min": 140.0,
+      "route_stop_count": 2,
+      "planned_distance_km": 39.023,
+      "planned_duration_min": 275.0,
+      "point_count": 30,
+      "route": [
+        [
+          26.47775,
+          80.351569
+        ],
+        [
+          26.480138,
+          80.355586
+        ],
+        [
+          26.482707,
+          80.359645
+        ],
+        [
+          26.484192,
+          80.364078
+        ],
+        [
+          26.486814,
+          80.368187
+        ],
+        [
+          26.491229,
+          80.375523
+        ],
+        [
+          26.496151,
+          80.383436
+        ],
+        [
+          26.498511,
+          80.388687
+        ],
+        [
+          26.503215,
+          80.394583
+        ],
+        [
+          26.505412,
+          80.397879
+        ],
+        [
+          26.508302,
+          80.401929
+        ],
+        [
+          26.512121,
+          80.407812
+        ],
+        [
+          26.51675,
+          80.413776
+        ],
+        [
+          26.521826,
+          80.419648
+        ],
+        [
+          26.527349,
+          80.426253
+        ],
+        [
+          26.534006,
+          80.432302
+        ],
+        [
+          26.536939,
+          80.435255
+        ],
+        [
+          26.541033,
+          80.438916
+        ],
+        [
+          26.547371,
+          80.44294
+        ],
+        [
+          26.550623,
+          80.447241
+        ],
+        [
+          26.554984,
+          80.449187
+        ],
+        [
+          26.561282,
+          80.454275
+        ],
+        [
+          26.566907,
+          80.457557
+        ],
+        [
+          26.569889,
+          80.460513
+        ],
+        [
+          26.577847,
+          80.464519
+        ],
+        [
+          26.58411,
+          80.468218
+        ],
+        [
+          26.589453,
+          80.471965
+        ],
+        [
+          26.597326,
+          80.476385
+        ],
+        [
+          26.602469,
+          80.478479
+        ],
+        [
+          26.60775,
+          80.481569
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 19.3724,
+        "zone_attempt_count": 103.0,
+        "zone_primary_attempts": 100.0,
+        "cell_area_km2": 110.3581,
+        "zone_attempt_density_per_km2": 0.9333,
+        "zone_primary_density_per_km2": 0.9061,
+        "route_stop_count": 2.0,
+        "route_planned_distance_km": 39.023,
+        "route_planned_duration_min": 275.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z266_805",
+        "centroid": [
+          26.6052,
+          80.4713
+        ],
+        "attempt_count": 103,
+        "primary_attempts": 100,
+        "primary_failure_rate": 0.08,
+        "failure_rate": 0.0874,
+        "failure_lift": 0.4501,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT020592",
+      "order_id": "cvty760794917",
+      "route_id": "RTE00492",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-03-13T10:35:00",
+      "source_agent_id": "AGT0046",
+      "zone_id": "Z212_728",
+      "store": {
+        "lat": 21.17106,
+        "lon": 72.789292
+      },
+      "drop": {
+        "lat": 21.19106,
+        "lon": 72.809292
+      },
+      "distance_km": 3.0359,
+      "path_distance_km": 3.1843,
+      "duration_min": 60.0,
+      "route_stop_count": 2,
+      "planned_distance_km": 12.129,
+      "planned_duration_min": 70.0,
+      "point_count": 14,
+      "route": [
+        [
+          21.17106,
+          72.789292
+        ],
+        [
+          21.172532,
+          72.790893
+        ],
+        [
+          21.173843,
+          72.793961
+        ],
+        [
+          21.174502,
+          72.795239
+        ],
+        [
+          21.175596,
+          72.797318
+        ],
+        [
+          21.177377,
+          72.799076
+        ],
+        [
+          21.177162,
+          72.79989
+        ],
+        [
+          21.178543,
+          72.800976
+        ],
+        [
+          21.179847,
+          72.801888
+        ],
+        [
+          21.182226,
+          72.804576
+        ],
+        [
+          21.183414,
+          72.805503
+        ],
+        [
+          21.186201,
+          72.807133
+        ],
+        [
+          21.189306,
+          72.808303
+        ],
+        [
+          21.19106,
+          72.809292
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 3.0359,
+        "zone_attempt_count": 1651.0,
+        "zone_primary_attempts": 1575.0,
+        "cell_area_km2": 114.9616,
+        "zone_attempt_density_per_km2": 14.3613,
+        "zone_primary_density_per_km2": 13.7002,
+        "route_stop_count": 2.0,
+        "route_planned_distance_km": 12.129,
+        "route_planned_duration_min": 70.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z212_728",
+        "centroid": [
+          21.2023,
+          72.8204
+        ],
+        "attempt_count": 1651,
+        "primary_attempts": 1575,
+        "primary_failure_rate": 0.1524,
+        "failure_rate": 0.152,
+        "failure_lift": 0.8573,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT046154",
+      "order_id": "mgmo108992367",
+      "route_id": "RTE00506",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-04-06T23:00:00",
+      "source_agent_id": "AGT0046",
+      "zone_id": "Z111_771",
+      "store": {
+        "lat": 11.022169,
+        "lon": 76.999594
+      },
+      "drop": {
+        "lat": 11.102169,
+        "lon": 77.079594
+      },
+      "distance_km": 12.4385,
+      "path_distance_km": 12.7331,
+      "duration_min": 50.0,
+      "route_stop_count": 2,
+      "planned_distance_km": 24.722,
+      "planned_duration_min": 175.0,
+      "point_count": 12,
+      "route": [
+        [
+          11.022169,
+          76.999594
+        ],
+        [
+          11.026748,
+          77.007305
+        ],
+        [
+          11.031883,
+          77.016964
+        ],
+        [
+          11.037227,
+          77.026147
+        ],
+        [
+          11.044555,
+          77.035969
+        ],
+        [
+          11.051208,
+          77.043975
+        ],
+        [
+          11.057844,
+          77.050695
+        ],
+        [
+          11.06504,
+          77.057601
+        ],
+        [
+          11.071479,
+          77.062175
+        ],
+        [
+          11.081006,
+          77.068034
+        ],
+        [
+          11.092191,
+          77.073893
+        ],
+        [
+          11.102169,
+          77.079594
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 12.4385,
+        "zone_attempt_count": 1180.0,
+        "zone_primary_attempts": 1108.0,
+        "cell_area_km2": 120.848,
+        "zone_attempt_density_per_km2": 9.7643,
+        "zone_primary_density_per_km2": 9.1685,
+        "route_stop_count": 2.0,
+        "route_planned_distance_km": 24.722,
+        "route_planned_duration_min": 175.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z111_771",
+        "centroid": [
+          11.104,
+          77.079
+        ],
+        "attempt_count": 1180,
+        "primary_attempts": 1108,
+        "primary_failure_rate": 0.1805,
+        "failure_rate": 0.1754,
+        "failure_lift": 1.0155,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT001275",
+      "order_id": "nhag944046087",
+      "route_id": "RTE02192",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-02-12T19:55:00",
+      "source_agent_id": "AGT0152",
+      "zone_id": "Z265_804",
+      "store": {
+        "lat": 26.479108,
+        "lon": 80.315042
+      },
+      "drop": {
+        "lat": 26.549108,
+        "lon": 80.385042
+      },
+      "distance_km": 10.4324,
+      "path_distance_km": 10.7892,
+      "duration_min": 130.0,
+      "route_stop_count": 2,
+      "planned_distance_km": 29.916,
+      "planned_duration_min": 195.0,
+      "point_count": 28,
+      "route": [
+        [
+          26.479108,
+          80.315042
+        ],
+        [
+          26.481642,
+          80.318772
+        ],
+        [
+          26.483163,
+          80.322555
+        ],
+        [
+          26.486226,
+          80.326104
+        ],
+        [
+          26.487582,
+          80.328874
+        ],
+        [
+          26.489305,
+          80.331211
+        ],
+        [
+          26.489107,
+          80.33386
+        ],
+        [
+          26.491013,
+          80.336106
+        ],
+        [
+          26.493397,
+          80.340981
+        ],
+        [
+          26.496988,
+          80.344389
+        ],
+        [
+          26.499912,
+          80.34775
+        ],
+        [
+          26.500437,
+          80.349343
+        ],
+        [
+          26.502717,
+          80.352039
+        ],
+        [
+          26.50547,
+          80.354027
+        ],
+        [
+          26.508118,
+          80.3573
+        ],
+        [
+          26.511684,
+          80.360801
+        ],
+        [
+          26.515725,
+          80.363771
+        ],
+        [
+          26.518524,
+          80.365723
+        ],
+        [
+          26.520905,
+          80.367982
+        ],
+        [
+          26.522436,
+          80.369391
+        ],
+        [
+          26.526886,
+          80.371719
+        ],
+        [
+          26.530072,
+          80.373879
+        ],
+        [
+          26.532619,
+          80.376045
+        ],
+        [
+          26.53582,
+          80.377481
+        ],
+        [
+          26.538504,
+          80.379038
+        ],
+        [
+          26.542943,
+          80.381229
+        ],
+        [
+          26.546103,
+          80.383286
+        ],
+        [
+          26.549108,
+          80.385042
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 10.4324,
+        "zone_attempt_count": 264.0,
+        "zone_primary_attempts": 248.0,
+        "cell_area_km2": 110.4523,
+        "zone_attempt_density_per_km2": 2.3902,
+        "zone_primary_density_per_km2": 2.2453,
+        "route_stop_count": 2.0,
+        "route_planned_distance_km": 29.916,
+        "route_planned_duration_min": 195.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z265_804",
+        "centroid": [
+          26.521,
+          80.3835
+        ],
+        "attempt_count": 264,
+        "primary_attempts": 248,
+        "primary_failure_rate": 0.2258,
+        "failure_rate": 0.2197,
+        "failure_lift": 1.2704,
+        "hotspot_tier": "High",
+        "hotspot_rank": 22.0
+      }
+    },
+    {
+      "delivery_id": "ATT027419",
+      "order_id": "dmgj641048442",
+      "route_id": "RTE02204",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-03-19T16:15:00",
+      "source_agent_id": "AGT0152",
+      "zone_id": "Z186_739",
+      "store": {
+        "lat": 18.51421,
+        "lon": 73.838429
+      },
+      "drop": {
+        "lat": 18.55421,
+        "lon": 73.878429
+      },
+      "distance_km": 6.1187,
+      "path_distance_km": 6.284,
+      "duration_min": 29.0,
+      "route_stop_count": 1,
+      "planned_distance_km": 6.129,
+      "planned_duration_min": 29.0,
+      "point_count": 8,
+      "route": [
+        [
+          18.51421,
+          73.838429
+        ],
+        [
+          18.518799,
+          73.847219
+        ],
+        [
+          18.52419,
+          73.855212
+        ],
+        [
+          18.529938,
+          73.861802
+        ],
+        [
+          18.53466,
+          73.866377
+        ],
+        [
+          18.540359,
+          73.869994
+        ],
+        [
+          18.547136,
+          73.87583
+        ],
+        [
+          18.55421,
+          73.878429
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 6.1187,
+        "zone_attempt_count": 1160.0,
+        "zone_primary_attempts": 1093.0,
+        "cell_area_km2": 116.8206,
+        "zone_attempt_density_per_km2": 9.9298,
+        "zone_primary_density_per_km2": 9.3562,
+        "route_stop_count": 1.0,
+        "route_planned_distance_km": 6.129,
+        "route_planned_duration_min": 29.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z186_739",
+        "centroid": [
+          18.5874,
+          73.9095
+        ],
+        "attempt_count": 1160,
+        "primary_attempts": 1093,
+        "primary_failure_rate": 0.1638,
+        "failure_rate": 0.1586,
+        "failure_lift": 0.9214,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT044433",
+      "order_id": "kcqp593681285",
+      "route_id": "RTE02218",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-04-05T11:15:00",
+      "source_agent_id": "AGT0152",
+      "zone_id": "Z189_728",
+      "store": {
+        "lat": 18.927584,
+        "lon": 72.832585
+      },
+      "drop": {
+        "lat": 18.937584,
+        "lon": 72.842585
+      },
+      "distance_km": 1.528,
+      "path_distance_km": 2.06,
+      "duration_min": 90.0,
+      "route_stop_count": 1,
+      "planned_distance_km": 1.531,
+      "planned_duration_min": 90.0,
+      "point_count": 20,
+      "route": [
+        [
+          18.927584,
+          72.832585
+        ],
+        [
+          18.927462,
+          72.833474
+        ],
+        [
+          18.928099,
+          72.833336
+        ],
+        [
+          18.928779,
+          72.834547
+        ],
+        [
+          18.928824,
+          72.835996
+        ],
+        [
+          18.929796,
+          72.836085
+        ],
+        [
+          18.93008,
+          72.836394
+        ],
+        [
+          18.930538,
+          72.837126
+        ],
+        [
+          18.930048,
+          72.837208
+        ],
+        [
+          18.931333,
+          72.838514
+        ],
+        [
+          18.931827,
+          72.838067
+        ],
+        [
+          18.933197,
+          72.839513
+        ],
+        [
+          18.932489,
+          72.839174
+        ],
+        [
+          18.932735,
+          72.839986
+        ],
+        [
+          18.933683,
+          72.840315
+        ],
+        [
+          18.934395,
+          72.840505
+        ],
+        [
+          18.935039,
+          72.840549
+        ],
+        [
+          18.936581,
+          72.842301
+        ],
+        [
+          18.936778,
+          72.842286
+        ],
+        [
+          18.937584,
+          72.842585
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 1.528,
+        "zone_attempt_count": 15.0,
+        "zone_primary_attempts": 14.0,
+        "cell_area_km2": 116.6181,
+        "zone_attempt_density_per_km2": 0.1286,
+        "zone_primary_density_per_km2": 0.12,
+        "route_stop_count": 1.0,
+        "route_planned_distance_km": 1.531,
+        "route_planned_duration_min": 90.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z189_728",
+        "centroid": [
+          18.9376,
+          72.8426
+        ],
+        "attempt_count": 15,
+        "primary_attempts": 14,
+        "primary_failure_rate": 0.1429,
+        "failure_rate": 0.2,
+        "failure_lift": 0.8037,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT000693",
+      "order_id": "ijps356599883",
+      "route_id": "RTE11675",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-02-11T20:00:00",
+      "source_agent_id": "AGT0710",
+      "zone_id": "Z226_885",
+      "store": {
+        "lat": 22.5491,
+        "lon": 88.400467
+      },
+      "drop": {
+        "lat": 22.6091,
+        "lon": 88.460467
+      },
+      "distance_km": 9.0675,
+      "path_distance_km": 9.3262,
+      "duration_min": 100.0,
+      "route_stop_count": 1,
+      "planned_distance_km": 9.081,
+      "planned_duration_min": 100.0,
+      "point_count": 22,
+      "route": [
+        [
+          22.5491,
+          88.400467
+        ],
+        [
+          22.551679,
+          88.404237
+        ],
+        [
+          22.554146,
+          88.408518
+        ],
+        [
+          22.555652,
+          88.411053
+        ],
+        [
+          22.556789,
+          88.413674
+        ],
+        [
+          22.558843,
+          88.41803
+        ],
+        [
+          22.561712,
+          88.421464
+        ],
+        [
+          22.563745,
+          88.425043
+        ],
+        [
+          22.565451,
+          88.428173
+        ],
+        [
+          22.569183,
+          88.431709
+        ],
+        [
+          22.570869,
+          88.433679
+        ],
+        [
+          22.574795,
+          88.438033
+        ],
+        [
+          22.577133,
+          88.439272
+        ],
+        [
+          22.579132,
+          88.441472
+        ],
+        [
+          22.582073,
+          88.443456
+        ],
+        [
+          22.585452,
+          88.446817
+        ],
+        [
+          22.589212,
+          88.449251
+        ],
+        [
+          22.594393,
+          88.452294
+        ],
+        [
+          22.597972,
+          88.453734
+        ],
+        [
+          22.601659,
+          88.456934
+        ],
+        [
+          22.605151,
+          88.458388
+        ],
+        [
+          22.6091,
+          88.460467
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 9.0675,
+        "zone_attempt_count": 176.0,
+        "zone_primary_attempts": 159.0,
+        "cell_area_km2": 113.8636,
+        "zone_attempt_density_per_km2": 1.5457,
+        "zone_primary_density_per_km2": 1.3964,
+        "route_stop_count": 1.0,
+        "route_planned_distance_km": 9.081,
+        "route_planned_duration_min": 100.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z226_885",
+        "centroid": [
+          22.6207,
+          88.4769
+        ],
+        "attempt_count": 176,
+        "primary_attempts": 159,
+        "primary_failure_rate": 0.4214,
+        "failure_rate": 0.4148,
+        "failure_lift": 2.3707,
+        "hotspot_tier": "Critical",
+        "hotspot_rank": 1.0
+      }
+    },
+    {
+      "delivery_id": "ATT026243",
+      "order_id": "gjpc306495674",
+      "route_id": "RTE11689",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-03-18T19:25:00",
+      "source_agent_id": "AGT0710",
+      "zone_id": "Z234_854",
+      "store": {
+        "lat": 23.333017,
+        "lon": 85.3172
+      },
+      "drop": {
+        "lat": 23.443017,
+        "lon": 85.4272
+      },
+      "distance_km": 16.5789,
+      "path_distance_km": 17.0797,
+      "duration_min": 145.0,
+      "route_stop_count": 1,
+      "planned_distance_km": 16.602,
+      "planned_duration_min": 145.0,
+      "point_count": 30,
+      "route": [
+        [
+          23.333017,
+          85.3172
+        ],
+        [
+          23.336219,
+          85.323321
+        ],
+        [
+          23.339291,
+          85.329653
+        ],
+        [
+          23.342321,
+          85.333009
+        ],
+        [
+          23.345123,
+          85.339768
+        ],
+        [
+          23.348757,
+          85.345171
+        ],
+        [
+          23.352552,
+          85.351953
+        ],
+        [
+          23.354993,
+          85.355171
+        ],
+        [
+          23.358766,
+          85.360548
+        ],
+        [
+          23.362618,
+          85.365781
+        ],
+        [
+          23.365472,
+          85.368831
+        ],
+        [
+          23.368811,
+          85.373684
+        ],
+        [
+          23.370891,
+          85.376378
+        ],
+        [
+          23.374455,
+          85.379492
+        ],
+        [
+          23.377701,
+          85.382883
+        ],
+        [
+          23.382711,
+          85.387523
+        ],
+        [
+          23.386297,
+          85.390759
+        ],
+        [
+          23.391547,
+          85.394876
+        ],
+        [
+          23.395396,
+          85.397561
+        ],
+        [
+          23.398315,
+          85.40158
+        ],
+        [
+          23.402797,
+          85.404562
+        ],
+        [
+          23.406766,
+          85.405353
+        ],
+        [
+          23.411596,
+          85.410247
+        ],
+        [
+          23.416183,
+          85.411694
+        ],
+        [
+          23.422066,
+          85.414883
+        ],
+        [
+          23.425027,
+          85.417606
+        ],
+        [
+          23.429436,
+          85.419794
+        ],
+        [
+          23.435304,
+          85.42286
+        ],
+        [
+          23.4388,
+          85.424442
+        ],
+        [
+          23.443017,
+          85.4272
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 16.5789,
+        "zone_attempt_count": 1480.0,
+        "zone_primary_attempts": 1409.0,
+        "cell_area_km2": 113.206,
+        "zone_attempt_density_per_km2": 13.0735,
+        "zone_primary_density_per_km2": 12.4463,
+        "route_stop_count": 1.0,
+        "route_planned_distance_km": 16.602,
+        "route_planned_duration_min": 145.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z234_854",
+        "centroid": [
+          23.4161,
+          85.3866
+        ],
+        "attempt_count": 1480,
+        "primary_attempts": 1409,
+        "primary_failure_rate": 0.1356,
+        "failure_rate": 0.1331,
+        "failure_lift": 0.7626,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT046103",
+      "order_id": "gioy724594761",
+      "route_id": "RTE11700",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-04-06T22:40:00",
+      "source_agent_id": "AGT0710",
+      "zone_id": "Z124_767",
+      "store": {
+        "lat": 12.304569,
+        "lon": 76.643622
+      },
+      "drop": {
+        "lat": 12.384569,
+        "lon": 76.723622
+      },
+      "distance_km": 12.4109,
+      "path_distance_km": 12.8001,
+      "duration_min": 125.0,
+      "route_stop_count": 2,
+      "planned_distance_km": 26.409,
+      "planned_duration_min": 275.0,
+      "point_count": 27,
+      "route": [
+        [
+          12.304569,
+          76.643622
+        ],
+        [
+          12.306046,
+          76.647678
+        ],
+        [
+          12.309223,
+          76.653157
+        ],
+        [
+          12.311176,
+          76.656677
+        ],
+        [
+          12.313485,
+          76.659918
+        ],
+        [
+          12.315527,
+          76.664326
+        ],
+        [
+          12.317097,
+          76.667739
+        ],
+        [
+          12.319803,
+          76.670664
+        ],
+        [
+          12.322279,
+          76.674
+        ],
+        [
+          12.324396,
+          76.677185
+        ],
+        [
+          12.328144,
+          76.681396
+        ],
+        [
+          12.330329,
+          76.684566
+        ],
+        [
+          12.33196,
+          76.68678
+        ],
+        [
+          12.335578,
+          76.690812
+        ],
+        [
+          12.33953,
+          76.694653
+        ],
+        [
+          12.343507,
+          76.696966
+        ],
+        [
+          12.347857,
+          76.701055
+        ],
+        [
+          12.351491,
+          76.703376
+        ],
+        [
+          12.354667,
+          76.707144
+        ],
+        [
+          12.359538,
+          76.709122
+        ],
+        [
+          12.362637,
+          76.712025
+        ],
+        [
+          12.366893,
+          76.713881
+        ],
+        [
+          12.369558,
+          76.715812
+        ],
+        [
+          12.37399,
+          76.71778
+        ],
+        [
+          12.377106,
+          76.720013
+        ],
+        [
+          12.380405,
+          76.721032
+        ],
+        [
+          12.384569,
+          76.723622
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 12.4109,
+        "zone_attempt_count": 1804.0,
+        "zone_primary_attempts": 1661.0,
+        "cell_area_km2": 120.2936,
+        "zone_attempt_density_per_km2": 14.9966,
+        "zone_primary_density_per_km2": 13.8079,
+        "route_stop_count": 2.0,
+        "route_planned_distance_km": 26.409,
+        "route_planned_duration_min": 275.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z124_767",
+        "centroid": [
+          12.3909,
+          76.6986
+        ],
+        "attempt_count": 1804,
+        "primary_attempts": 1661,
+        "primary_failure_rate": 0.2264,
+        "failure_rate": 0.2162,
+        "failure_lift": 1.2736,
+        "hotspot_tier": "High",
+        "hotspot_rank": 6.0
+      }
+    },
+    {
+      "delivery_id": "ATT000240",
+      "order_id": "jprn746809430",
+      "route_id": "RTE16382",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-02-11T11:10:00",
+      "source_agent_id": "AGT0956",
+      "zone_id": "Z272_781",
+      "store": {
+        "lat": 27.160934,
+        "lon": 78.044095
+      },
+      "drop": {
+        "lat": 27.180934,
+        "lon": 78.064095
+      },
+      "distance_km": 2.9732,
+      "path_distance_km": 3.1771,
+      "duration_min": 95.0,
+      "route_stop_count": 2,
+      "planned_distance_km": 12.058,
+      "planned_duration_min": 205.0,
+      "point_count": 21,
+      "route": [
+        [
+          27.160934,
+          78.044095
+        ],
+        [
+          27.161761,
+          78.045195
+        ],
+        [
+          27.162188,
+          78.046525
+        ],
+        [
+          27.162498,
+          78.046982
+        ],
+        [
+          27.16406,
+          78.048928
+        ],
+        [
+          27.164147,
+          78.049894
+        ],
+        [
+          27.164906,
+          78.05044
+        ],
+        [
+          27.166355,
+          78.052439
+        ],
+        [
+          27.167827,
+          78.054125
+        ],
+        [
+          27.168597,
+          78.05521
+        ],
+        [
+          27.169254,
+          78.05593
+        ],
+        [
+          27.169871,
+          78.056536
+        ],
+        [
+          27.170829,
+          78.057221
+        ],
+        [
+          27.171271,
+          78.058891
+        ],
+        [
+          27.17283,
+          78.058849
+        ],
+        [
+          27.174233,
+          78.059694
+        ],
+        [
+          27.175225,
+          78.060513
+        ],
+        [
+          27.176642,
+          78.062067
+        ],
+        [
+          27.177892,
+          78.062224
+        ],
+        [
+          27.18025,
+          78.06275
+        ],
+        [
+          27.180934,
+          78.064095
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 2.9732,
+        "zone_attempt_count": 283.0,
+        "zone_primary_attempts": 273.0,
+        "cell_area_km2": 109.7858,
+        "zone_attempt_density_per_km2": 2.5777,
+        "zone_primary_density_per_km2": 2.4867,
+        "route_stop_count": 2.0,
+        "route_planned_distance_km": 12.058,
+        "route_planned_duration_min": 205.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z272_781",
+        "centroid": [
+          27.2113,
+          78.0911
+        ],
+        "attempt_count": 283,
+        "primary_attempts": 273,
+        "primary_failure_rate": 0.1502,
+        "failure_rate": 0.1449,
+        "failure_lift": 0.8449,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT027339",
+      "order_id": "ebdn588816306",
+      "route_id": "RTE16395",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-03-19T14:00:00",
+      "source_agent_id": "AGT0956",
+      "zone_id": "Z234_854",
+      "store": {
+        "lat": 23.374989,
+        "lon": 85.335486
+      },
+      "drop": {
+        "lat": 23.414989,
+        "lon": 85.375486
+      },
+      "distance_km": 6.0286,
+      "path_distance_km": 6.3772,
+      "duration_min": 150.0,
+      "route_stop_count": 1,
+      "planned_distance_km": 6.037,
+      "planned_duration_min": 150.0,
+      "point_count": 30,
+      "route": [
+        [
+          23.374989,
+          85.335486
+        ],
+        [
+          23.375618,
+          85.337888
+        ],
+        [
+          23.376539,
+          85.339137
+        ],
+        [
+          23.378111,
+          85.341266
+        ],
+        [
+          23.379132,
+          85.343967
+        ],
+        [
+          23.38043,
+          85.345635
+        ],
+        [
+          23.381676,
+          85.347118
+        ],
+        [
+          23.381689,
+          85.348262
+        ],
+        [
+          23.38372,
+          85.349837
+        ],
+        [
+          23.383784,
+          85.351171
+        ],
+        [
+          23.386035,
+          85.35296
+        ],
+        [
+          23.386304,
+          85.35377
+        ],
+        [
+          23.387858,
+          85.355609
+        ],
+        [
+          23.388894,
+          85.356903
+        ],
+        [
+          23.391396,
+          85.359505
+        ],
+        [
+          23.393661,
+          85.361344
+        ],
+        [
+          23.394602,
+          85.362809
+        ],
+        [
+          23.395824,
+          85.364101
+        ],
+        [
+          23.397208,
+          85.364399
+        ],
+        [
+          23.398121,
+          85.366259
+        ],
+        [
+          23.399919,
+          85.366497
+        ],
+        [
+          23.401031,
+          85.368038
+        ],
+        [
+          23.403482,
+          85.368871
+        ],
+        [
+          23.404776,
+          85.370002
+        ],
+        [
+          23.407652,
+          85.371415
+        ],
+        [
+          23.409536,
+          85.372783
+        ],
+        [
+          23.411251,
+          85.374137
+        ],
+        [
+          23.411937,
+          85.374034
+        ],
+        [
+          23.412431,
+          85.374504
+        ],
+        [
+          23.414989,
+          85.375486
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 6.0286,
+        "zone_attempt_count": 1480.0,
+        "zone_primary_attempts": 1409.0,
+        "cell_area_km2": 113.206,
+        "zone_attempt_density_per_km2": 13.0735,
+        "zone_primary_density_per_km2": 12.4463,
+        "route_stop_count": 1.0,
+        "route_planned_distance_km": 6.037,
+        "route_planned_duration_min": 150.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z234_854",
+        "centroid": [
+          23.4161,
+          85.3866
+        ],
+        "attempt_count": 1480,
+        "primary_attempts": 1409,
+        "primary_failure_rate": 0.1356,
+        "failure_rate": 0.1331,
+        "failure_lift": 0.7626,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    },
+    {
+      "delivery_id": "ATT044217",
+      "order_id": "avbl308827511",
+      "route_id": "RTE16406",
+      "attempt_number": 1,
+      "attempt_datetime": "2022-04-05T08:45:00",
+      "source_agent_id": "AGT0956",
+      "zone_id": "Z269_758",
+      "store": {
+        "lat": 26.90294,
+        "lon": 75.793007
+      },
+      "drop": {
+        "lat": 26.92294,
+        "lon": 75.813007
+      },
+      "distance_km": 2.9762,
+      "path_distance_km": 3.3437,
+      "duration_min": 110.0,
+      "route_stop_count": 1,
+      "planned_distance_km": 2.98,
+      "planned_duration_min": 110.0,
+      "point_count": 24,
+      "route": [
+        [
+          26.90294,
+          75.793007
+        ],
+        [
+          26.903108,
+          75.794554
+        ],
+        [
+          26.904249,
+          75.794861
+        ],
+        [
+          26.90488,
+          75.796848
+        ],
+        [
+          26.905674,
+          75.797522
+        ],
+        [
+          26.906118,
+          75.798749
+        ],
+        [
+          26.907464,
+          75.799264
+        ],
+        [
+          26.90728,
+          75.800556
+        ],
+        [
+          26.908138,
+          75.802369
+        ],
+        [
+          26.909002,
+          75.802923
+        ],
+        [
+          26.91007,
+          75.804488
+        ],
+        [
+          26.911158,
+          75.805006
+        ],
+        [
+          26.91177,
+          75.804826
+        ],
+        [
+          26.912709,
+          75.805143
+        ],
+        [
+          26.913134,
+          75.806893
+        ],
+        [
+          26.913626,
+          75.807687
+        ],
+        [
+          26.914199,
+          75.807826
+        ],
+        [
+          26.915235,
+          75.807978
+        ],
+        [
+          26.917021,
+          75.809596
+        ],
+        [
+          26.917704,
+          75.810472
+        ],
+        [
+          26.920514,
+          75.811648
+        ],
+        [
+          26.920338,
+          75.811874
+        ],
+        [
+          26.92192,
+          75.812386
+        ],
+        [
+          26.92294,
+          75.813007
+        ]
+      ],
+      "features": {
+        "store_drop_distance_km": 2.9762,
+        "zone_attempt_count": 912.0,
+        "zone_primary_attempts": 864.0,
+        "cell_area_km2": 110.0735,
+        "zone_attempt_density_per_km2": 8.2854,
+        "zone_primary_density_per_km2": 7.8493,
+        "route_stop_count": 1.0,
+        "route_planned_distance_km": 2.98,
+        "route_planned_duration_min": 110.0,
+        "is_synthetic": 1.0
+      },
+      "zone": {
+        "zone_id": "Z269_758",
+        "centroid": [
+          26.9203,
+          75.8167
+        ],
+        "attempt_count": 912,
+        "primary_attempts": 864,
+        "primary_failure_rate": 0.1447,
+        "failure_rate": 0.1425,
+        "failure_lift": 0.8139,
+        "hotspot_tier": "Normal",
+        "hotspot_rank": null
+      }
+    }
+  ],
+  "hotspots": [
+    {
+      "zone_id": "Z226_885",
+      "tier": "Critical",
+      "rank": 1,
+      "centroid": [
+        22.6207,
+        88.4769
+      ],
+      "bounds": [
+        [
+          22.574585,
+          88.450467
+        ],
+        [
+          22.649367,
+          88.52331
+        ]
+      ],
+      "primary_attempts": 159,
+      "primary_failures": 67,
+      "primary_failure_rate": 0.4214,
+      "failure_lift": 2.3707,
+      "hotspot_score": 3.0722,
+      "excess_primary_failures": 38.74,
+      "cell_area_km2": 113.86
+    },
+    {
+      "zone_id": "Z310_759",
+      "tier": "Critical",
+      "rank": 2,
+      "centroid": [
+        30.9806,
+        75.9038
+      ],
+      "bounds": [
+        [
+          30.950184,
+          75.856976
+        ],
+        [
+          31.039584,
+          75.94982
+        ]
+      ],
+      "primary_attempts": 288,
+      "primary_failures": 90,
+      "primary_failure_rate": 0.3125,
+      "failure_lift": 1.7581,
+      "hotspot_score": 2.2869,
+      "excess_primary_failures": 38.81,
+      "cell_area_km2": 105.89
+    },
+    {
+      "zone_id": "Z131_777",
+      "tier": "Critical",
+      "rank": 3,
+      "centroid": [
+        13.0711,
+        77.718
+      ],
+      "bounds": [
+        [
+          13.050221,
+          77.650997
+        ],
+        [
+          13.139198,
+          77.746155
+        ]
+      ],
+      "primary_attempts": 397,
+      "primary_failures": 113,
+      "primary_failure_rate": 0.2846,
+      "failure_lift": 1.6014,
+      "hotspot_score": 2.1298,
+      "excess_primary_failures": 42.44,
+      "cell_area_km2": 119.97
+    },
+    {
+      "zone_id": "Z235_855",
+      "tier": "Critical",
+      "rank": 4,
+      "centroid": [
+        23.4904,
+        85.4655
+      ],
+      "bounds": [
+        [
+          23.45925,
+          85.450464
+        ],
+        [
+          23.52925,
+          85.520464
+        ]
+      ],
+      "primary_attempts": 262,
+      "primary_failures": 80,
+      "primary_failure_rate": 0.3053,
+      "failure_lift": 1.7179,
+      "hotspot_score": 2.0654,
+      "excess_primary_failures": 33.43,
+      "cell_area_km2": 113.12
+    },
+    {
+      "zone_id": "Z111_770",
+      "tier": "High",
+      "rank": 5,
+      "centroid": [
+        11.0693,
+        77.0264
+      ],
+      "bounds": [
+        [
+          11.050375,
+          76.970432
+        ],
+        [
+          11.116117,
+          77.049594
+        ]
+      ],
+      "primary_attempts": 907,
+      "primary_failures": 222,
+      "primary_failure_rate": 0.2448,
+      "failure_lift": 1.377,
+      "hotspot_score": 2.0183,
+      "excess_primary_failures": 60.78,
+      "cell_area_km2": 120.85
+    },
+    {
+      "zone_id": "Z124_767",
+      "tier": "High",
+      "rank": 6,
+      "centroid": [
+        12.3909,
+        76.6986
+      ],
+      "bounds": [
+        [
+          12.350972,
+          76.651094
+        ],
+        [
+          12.447978,
+          76.749264
+        ]
+      ],
+      "primary_attempts": 1661,
+      "primary_failures": 376,
+      "primary_failure_rate": 0.2264,
+      "failure_lift": 1.2736,
+      "hotspot_score": 1.9817,
+      "excess_primary_failures": 80.76,
+      "cell_area_km2": 120.29
+    },
+    {
+      "zone_id": "Z187_740",
+      "tier": "Critical",
+      "rank": 7,
+      "centroid": [
+        18.6674,
+        74.0141
+      ],
+      "bounds": [
+        [
+          18.650016,
+          73.958972
+        ],
+        [
+          18.693935,
+          74.046619
+        ]
+      ],
+      "primary_attempts": 247,
+      "primary_failures": 75,
+      "primary_failure_rate": 0.3036,
+      "failure_lift": 1.7083,
+      "hotspot_score": 1.9786,
+      "excess_primary_failures": 31.1,
+      "cell_area_km2": 116.75
+    },
+    {
+      "zone_id": "Z235_854",
+      "tier": "Critical",
+      "rank": 8,
+      "centroid": [
+        23.4746,
+        85.4231
+      ],
+      "bounds": [
+        [
+          23.451292,
+          85.356842
+        ],
+        [
+          23.546792,
+          85.44982
+        ]
+      ],
+      "primary_attempts": 382,
+      "primary_failures": 104,
+      "primary_failure_rate": 0.2723,
+      "failure_lift": 1.5317,
+      "hotspot_score": 1.8471,
+      "excess_primary_failures": 36.1,
+      "cell_area_km2": 113.12
+    },
+    {
+      "zone_id": "Z212_729",
+      "tier": "High",
+      "rank": 9,
+      "centroid": [
+        21.2382,
+        72.8597
+      ],
+      "bounds": [
+        [
+          21.223434,
+          72.850489
+        ],
+        [
+          21.247735,
+          72.874492
+        ]
+      ],
+      "primary_attempts": 469,
+      "primary_failures": 120,
+      "primary_failure_rate": 0.2559,
+      "failure_lift": 1.4395,
+      "hotspot_score": 1.6918,
+      "excess_primary_failures": 36.64,
+      "cell_area_km2": 114.96
+    },
+    {
+      "zone_id": "Z269_759",
+      "tier": "Critical",
+      "rank": 10,
+      "centroid": [
+        26.919,
+        75.8735
+      ],
+      "bounds": [
+        [
+          26.856536,
+          75.850512
+        ],
+        [
+          26.94842,
+          75.947333
+        ]
+      ],
+      "primary_attempts": 233,
+      "primary_failures": 67,
+      "primary_failure_rate": 0.2876,
+      "failure_lift": 1.6178,
+      "hotspot_score": 1.6761,
+      "excess_primary_failures": 25.59,
+      "cell_area_km2": 110.07
+    },
+    {
+      "zone_id": "Z256_820",
+      "tier": "Critical",
+      "rank": 11,
+      "centroid": [
+        25.5854,
+        81.9722
+      ],
+      "bounds": [
+        [
+          25.553994,
+          81.951889
+        ],
+        [
+          25.599775,
+          82.000187
+        ]
+      ],
+      "primary_attempts": 107,
+      "primary_failures": 35,
+      "primary_failure_rate": 0.3271,
+      "failure_lift": 1.8403,
+      "hotspot_score": 1.545,
+      "excess_primary_failures": 15.98,
+      "cell_area_km2": 111.29
+    },
+    {
+      "zone_id": "Z268_759",
+      "tier": "Critical",
+      "rank": 12,
+      "centroid": [
+        26.8166,
+        75.8874
+      ],
+      "bounds": [
+        [
+          26.786536,
+          75.857333
+        ],
+        [
+          26.846536,
+          75.917333
+        ]
+      ],
+      "primary_attempts": 99,
+      "primary_failures": 29,
+      "primary_failure_rate": 0.2929,
+      "failure_lift": 1.648,
+      "hotspot_score": 1.1461,
+      "excess_primary_failures": 11.4,
+      "cell_area_km2": 110.17
+    },
+    {
+      "zone_id": "Z191_730",
+      "tier": "Critical",
+      "rank": 13,
+      "centroid": [
+        19.109,
+        72.9578
+      ],
+      "bounds": [
+        [
+          19.057584,
+          72.955203
+        ],
+        [
+          19.133517,
+          72.962585
+        ]
+      ],
+      "primary_attempts": 54,
+      "primary_failures": 18,
+      "primary_failure_rate": 0.3333,
+      "failure_lift": 1.8753,
+      "hotspot_score": 1.1433,
+      "excess_primary_failures": 8.4,
+      "cell_area_km2": 116.48
+    },
+    {
+      "zone_id": "Z176_787",
+      "tier": "Critical",
+      "rank": 14,
+      "centroid": [
+        17.6017,
+        78.6706
+      ],
+      "bounds": [
+        [
+          17.593216,
+          78.662111
+        ],
+        [
+          17.613216,
+          78.682111
+        ]
+      ],
+      "primary_attempts": 29,
+      "primary_failures": 11,
+      "primary_failure_rate": 0.3793,
+      "failure_lift": 2.134,
+      "hotspot_score": 1.0855,
+      "excess_primary_failures": 5.85,
+      "cell_area_km2": 117.47
+    },
+    {
+      "zone_id": "Z175_786",
+      "tier": "High",
+      "rank": 15,
+      "centroid": [
+        17.5265,
+        78.5755
+      ],
+      "bounds": [
+        [
+          17.493216,
+          78.550366
+        ],
+        [
+          17.548998,
+          78.612111
+        ]
+      ],
+      "primary_attempts": 205,
+      "primary_failures": 50,
+      "primary_failure_rate": 0.2439,
+      "failure_lift": 1.3722,
+      "hotspot_score": 0.9472,
+      "excess_primary_failures": 13.56,
+      "cell_area_km2": 117.54
+    },
+    {
+      "zone_id": "Z176_786",
+      "tier": "Critical",
+      "rank": 16,
+      "centroid": [
+        17.5675,
+        78.6212
+      ],
+      "bounds": [
+        [
+          17.552819,
+          78.579578
+        ],
+        [
+          17.588998,
+          78.642111
+        ]
+      ],
+      "primary_attempts": 73,
+      "primary_failures": 21,
+      "primary_failure_rate": 0.2877,
+      "failure_lift": 1.6184,
+      "hotspot_score": 0.9392,
+      "excess_primary_failures": 8.02,
+      "cell_area_km2": 117.47
+    },
+    {
+      "zone_id": "Z157_739",
+      "tier": "Critical",
+      "rank": 17,
+      "centroid": [
+        15.6839,
+        73.8724
+      ],
+      "bounds": [
+        [
+          15.654419,
+          73.852294
+        ],
+        [
+          15.715658,
+          73.896883
+        ]
+      ],
+      "primary_attempts": 53,
+      "primary_failures": 16,
+      "primary_failure_rate": 0.3019,
+      "failure_lift": 1.6984,
+      "hotspot_score": 0.9038,
+      "excess_primary_failures": 6.58,
+      "cell_area_km2": 118.61
+    },
+    {
+      "zone_id": "Z226_884",
+      "tier": "High",
+      "rank": 18,
+      "centroid": [
+        22.5912,
+        88.4107
+      ],
+      "bounds": [
+        [
+          22.553662,
+          88.352337
+        ],
+        [
+          22.648999,
+          88.448628
+        ]
+      ],
+      "primary_attempts": 340,
+      "primary_failures": 77,
+      "primary_failure_rate": 0.2265,
+      "failure_lift": 1.2741,
+      "hotspot_score": 0.8984,
+      "excess_primary_failures": 16.57,
+      "cell_area_km2": 113.86
+    },
+    {
+      "zone_id": "Z255_819",
+      "tier": "High",
+      "rank": 19,
+      "centroid": [
+        25.5069,
+        81.8932
+      ],
+      "bounds": [
+        [
+          25.453994,
+          81.851681
+        ],
+        [
+          25.549775,
+          81.949682
+        ]
+      ],
+      "primary_attempts": 358,
+      "primary_failures": 80,
+      "primary_failure_rate": 0.2235,
+      "failure_lift": 1.2572,
+      "hotspot_score": 0.865,
+      "excess_primary_failures": 16.37,
+      "cell_area_km2": 111.38
+    },
+    {
+      "zone_id": "Z188_739",
+      "tier": "Critical",
+      "rank": 20,
+      "centroid": [
+        18.7662,
+        73.8811
+      ],
+      "bounds": [
+        [
+          18.766215,
+          73.881081
+        ],
+        [
+          18.766215,
+          73.881081
+        ]
+      ],
+      "primary_attempts": 15,
+      "primary_failures": 6,
+      "primary_failure_rate": 0.4,
+      "failure_lift": 2.2504,
+      "hotspot_score": 0.8608,
+      "excess_primary_failures": 3.33,
+      "cell_area_km2": 116.69
+    },
+    {
+      "zone_id": "Z112_771",
+      "tier": "High",
+      "rank": 21,
+      "centroid": [
+        11.1531,
+        77.1163
+      ],
+      "bounds": [
+        [
+          11.15091,
+          77.070432
+        ],
+        [
+          11.156117,
+          77.145393
+        ]
+      ],
+      "primary_attempts": 110,
+      "primary_failures": 28,
+      "primary_failure_rate": 0.2545,
+      "failure_lift": 1.4321,
+      "hotspot_score": 0.8055,
+      "excess_primary_failures": 8.45,
+      "cell_area_km2": 120.81
+    },
+    {
+      "zone_id": "Z265_804",
+      "tier": "High",
+      "rank": 22,
+      "centroid": [
+        26.521,
+        80.3835
+      ],
+      "bounds": [
+        [
+          26.473504,
+          80.350708
+        ],
+        [
+          26.549108,
+          80.442929
+        ]
+      ],
+      "primary_attempts": 248,
+      "primary_failures": 56,
+      "primary_failure_rate": 0.2258,
+      "failure_lift": 1.2704,
+      "hotspot_score": 0.7569,
+      "excess_primary_failures": 11.92,
+      "cell_area_km2": 110.45
+    },
+    {
+      "zone_id": "Z199_753",
+      "tier": "Critical",
+      "rank": 23,
+      "centroid": [
+        19.8951,
+        75.338
+      ],
+      "bounds": [
+        [
+          19.876969,
+          75.326722
+        ],
+        [
+          19.908716,
+          75.348894
+        ]
+      ],
+      "primary_attempts": 49,
+      "primary_failures": 14,
+      "primary_failure_rate": 0.2857,
+      "failure_lift": 1.6074,
+      "hotspot_score": 0.7558,
+      "excess_primary_failures": 5.29,
+      "cell_area_km2": 115.92
+    },
+    {
+      "zone_id": "Z110_771",
+      "tier": "Critical",
+      "rank": 24,
+      "centroid": [
+        11.0418,
+        77.0511
+      ],
+      "bounds": [
+        [
+          11.04185,
+          77.051082
+        ],
+        [
+          11.04185,
+          77.051082
+        ]
+      ],
+      "primary_attempts": 13,
+      "primary_failures": 5,
+      "primary_failure_rate": 0.3846,
+      "failure_lift": 2.1639,
+      "hotspot_score": 0.7459,
+      "excess_primary_failures": 2.69,
+      "cell_area_km2": 120.89
+    },
+    {
+      "zone_id": "Z156_739",
+      "tier": "High",
+      "rank": 25,
+      "centroid": [
+        15.5946,
+        73.8936
+      ],
+      "bounds": [
+        [
+          15.55395,
+          73.850431
+        ],
+        [
+          15.646833,
+          73.937423
+        ]
+      ],
+      "primary_attempts": 81,
+      "primary_failures": 21,
+      "primary_failure_rate": 0.2593,
+      "failure_lift": 1.4586,
+      "hotspot_score": 0.7336,
+      "excess_primary_failures": 6.6,
+      "cell_area_km2": 118.67
+    },
+    {
+      "zone_id": "Z224_733",
+      "tier": "High",
+      "rank": 26,
+      "centroid": [
+        22.4206,
+        73.2766
+      ],
+      "bounds": [
+        [
+          22.390526,
+          73.250283
+        ],
+        [
+          22.45,
+          73.300937
+        ]
+      ],
+      "primary_attempts": 431,
+      "primary_failures": 91,
+      "primary_failure_rate": 0.2111,
+      "failure_lift": 1.1879,
+      "hotspot_score": 0.6932,
+      "excess_primary_failures": 14.39,
+      "cell_area_km2": 114.02
+    },
+    {
+      "zone_id": "Z271_759",
+      "tier": "High",
+      "rank": 27,
+      "centroid": [
+        27.0616,
+        75.92
+      ],
+      "bounds": [
+        [
+          27.050262,
+          75.886649
+        ],
+        [
+          27.096431,
+          75.945704
+        ]
+      ],
+      "primary_attempts": 174,
+      "primary_failures": 40,
+      "primary_failure_rate": 0.2299,
+      "failure_lift": 1.2933,
+      "hotspot_score": 0.6878,
+      "excess_primary_failures": 9.07,
+      "cell_area_km2": 109.88
+    },
+    {
+      "zone_id": "Z229_760",
+      "tier": "High",
+      "rank": 28,
+      "centroid": [
+        22.867,
+        76.0093
+      ],
+      "bounds": [
+        [
+          22.850072,
+          75.976362
+        ],
+        [
+          22.891593,
+          76.033365
+        ]
+      ],
+      "primary_attempts": 465,
+      "primary_failures": 97,
+      "primary_failure_rate": 0.2086,
+      "failure_lift": 1.1736,
+      "hotspot_score": 0.6654,
+      "excess_primary_failures": 14.35,
+      "cell_area_km2": 113.62
+    },
+    {
+      "zone_id": "Z191_728",
+      "tier": "High",
+      "rank": 29,
+      "centroid": [
+        19.1144,
+        72.841
+      ],
+      "bounds": [
+        [
+          19.065831,
+          72.823074
+        ],
+        [
+          19.14663,
+          72.849976
+        ]
+      ],
+      "primary_attempts": 132,
+      "primary_failures": 31,
+      "primary_failure_rate": 0.2348,
+      "failure_lift": 1.3213,
+      "hotspot_score": 0.6561,
+      "excess_primary_failures": 7.54,
+      "cell_area_km2": 116.48
+    },
+    {
+      "zone_id": "Z124_768",
+      "tier": "High",
+      "rank": 30,
+      "centroid": [
+        12.4202,
+        76.7726
+      ],
+      "bounds": [
+        [
+          12.387954,
+          76.75262
+        ],
+        [
+          12.441072,
+          76.795808
+        ]
+      ],
+      "primary_attempts": 195,
+      "primary_failures": 43,
+      "primary_failure_rate": 0.2205,
+      "failure_lift": 1.2406,
+      "hotspot_score": 0.5972,
+      "excess_primary_failures": 8.34,
+      "cell_area_km2": 120.29
+    },
+    {
+      "zone_id": "Z310_760",
+      "tier": "High",
+      "rank": 31,
+      "centroid": [
+        31.0284,
+        75.9608
+      ],
+      "bounds": [
+        [
+          30.983988,
+          75.951202
+        ],
+        [
+          31.045562,
+          75.982739
+        ]
+      ],
+      "primary_attempts": 87,
+      "primary_failures": 21,
+      "primary_failure_rate": 0.2414,
+      "failure_lift": 1.358,
+      "hotspot_score": 0.5935,
+      "excess_primary_failures": 5.54,
+      "cell_area_km2": 105.89
+    },
+    {
+      "zone_id": "Z272_780",
+      "tier": "High",
+      "rank": 32,
+      "centroid": [
+        27.2023,
+        78.0339
+      ],
+      "bounds": [
+        [
+          27.170832,
+          78.008092
+        ],
+        [
+          27.245928,
+          78.048092
+        ]
+      ],
+      "primary_attempts": 53,
+      "primary_failures": 13,
+      "primary_failure_rate": 0.2453,
+      "failure_lift": 1.38,
+      "hotspot_score": 0.4917,
+      "excess_primary_failures": 3.58,
+      "cell_area_km2": 109.79
+    },
+    {
+      "zone_id": "Z155_739",
+      "tier": "Critical",
+      "rank": 33,
+      "centroid": [
+        15.5364,
+        73.8668
+      ],
+      "bounds": [
+        [
+          15.52395,
+          73.855364
+        ],
+        [
+          15.548603,
+          73.877423
+        ]
+      ],
+      "primary_attempts": 30,
+      "primary_failures": 8,
+      "primary_failure_rate": 0.2667,
+      "failure_lift": 1.5003,
+      "hotspot_score": 0.487,
+      "excess_primary_failures": 2.67,
+      "cell_area_km2": 118.73
+    },
+    {
+      "zone_id": "Z101_765",
+      "tier": "Critical",
+      "rank": 34,
+      "centroid": [
+        10.1214,
+        76.4643
+      ],
+      "bounds": [
+        [
+          10.110706,
+          76.455397
+        ],
+        [
+          10.136881,
+          76.479516
+        ]
+      ],
+      "primary_attempts": 13,
+      "primary_failures": 4,
+      "primary_failure_rate": 0.3077,
+      "failure_lift": 1.7311,
+      "hotspot_score": 0.4685,
+      "excess_primary_failures": 1.69,
+      "cell_area_km2": 121.23
+    },
+    {
+      "zone_id": "Z132_803",
+      "tier": "High",
+      "rank": 35,
+      "centroid": [
+        13.1689,
+        80.3185
+      ],
+      "bounds": [
+        [
+          13.151809,
+          80.279104
+        ],
+        [
+          13.221809,
+          80.349104
+        ]
+      ],
+      "primary_attempts": 253,
+      "primary_failures": 52,
+      "primary_failure_rate": 0.2055,
+      "failure_lift": 1.1563,
+      "hotspot_score": 0.442,
+      "excess_primary_failures": 7.03,
+      "cell_area_km2": 119.92
+    },
+    {
+      "zone_id": "Z100_764",
+      "tier": "High",
+      "rank": 36,
+      "centroid": [
+        10.0327,
+        76.3686
+      ],
+      "bounds": [
+        [
+          10.010706,
+          76.353936
+        ],
+        [
+          10.049778,
+          76.389516
+        ]
+      ],
+      "primary_attempts": 88,
+      "primary_failures": 19,
+      "primary_failure_rate": 0.2159,
+      "failure_lift": 1.2147,
+      "hotspot_score": 0.358,
+      "excess_primary_failures": 3.36,
+      "cell_area_km2": 121.27
+    },
+    {
+      "zone_id": "Z154_740",
+      "tier": "High",
+      "rank": 37,
+      "centroid": [
+        15.3872,
+        73.9977
+      ],
+      "bounds": [
+        [
+          15.353897,
+          73.964336
+        ],
+        [
+          15.433897,
+          74.044336
+        ]
+      ],
+      "primary_attempts": 24,
+      "primary_failures": 6,
+      "primary_failure_rate": 0.25,
+      "failure_lift": 1.4065,
+      "hotspot_score": 0.354,
+      "excess_primary_failures": 1.73,
+      "cell_area_km2": 118.78
+    },
+    {
+      "zone_id": "Z157_738",
+      "tier": "High",
+      "rank": 38,
+      "centroid": [
+        15.6586,
+        73.8324
+      ],
+      "bounds": [
+        [
+          15.651295,
+          73.813606
+        ],
+        [
+          15.675658,
+          73.846883
+        ]
+      ],
+      "primary_attempts": 25,
+      "primary_failures": 6,
+      "primary_failure_rate": 0.24,
+      "failure_lift": 1.3502,
+      "hotspot_score": 0.3113,
+      "excess_primary_failures": 1.56,
+      "cell_area_km2": 118.61
+    },
+    {
+      "zone_id": "Z200_755",
+      "tier": "High",
+      "rank": 39,
+      "centroid": [
+        19.9917,
+        75.4701
+      ],
+      "bounds": [
+        [
+          19.956994,
+          75.450232
+        ],
+        [
+          20.018716,
+          75.502353
+        ]
+      ],
+      "primary_attempts": 72,
+      "primary_failures": 15,
+      "primary_failure_rate": 0.2083,
+      "failure_lift": 1.1721,
+      "hotspot_score": 0.2595,
+      "excess_primary_failures": 2.2,
+      "cell_area_km2": 115.85
+    },
+    {
+      "zone_id": "Z132_777",
+      "tier": "High",
+      "rank": 40,
+      "centroid": [
+        13.1592,
+        77.701
+      ],
+      "bounds": [
+        [
+          13.159198,
+          77.700997
+        ],
+        [
+          13.159198,
+          77.700997
+        ]
+      ],
+      "primary_attempts": 14,
+      "primary_failures": 3,
+      "primary_failure_rate": 0.2143,
+      "failure_lift": 1.2056,
+      "hotspot_score": 0.1367,
+      "excess_primary_failures": 0.51,
+      "cell_area_km2": 119.92
+    }
+  ]
+}

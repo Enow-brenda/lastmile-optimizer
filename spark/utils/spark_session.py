@@ -20,14 +20,17 @@ GEOTOOLS_VERSION = "1.6.1-28.2"
 HADOOP_AWS_VERSION = "3.3.4"
 AWS_SDK_VERSION = "1.12.262"
 
-PACKAGES = ",".join(
-    [
-        f"org.apache.sedona:sedona-spark-shaded-3.5_2.12:{SEDONA_VERSION}",
-        f"org.datasyslab:geotools-wrapper:{GEOTOOLS_VERSION}",
-        f"org.apache.hadoop:hadoop-aws:{HADOOP_AWS_VERSION}",
-        f"com.amazonaws:aws-java-sdk-bundle:{AWS_SDK_VERSION}",
-    ]
-)
+SEDONA_PACKAGES = [
+    f"org.apache.sedona:sedona-spark-shaded-3.5_2.12:{SEDONA_VERSION}",
+    f"org.datasyslab:geotools-wrapper:{GEOTOOLS_VERSION}",
+]
+
+# S3A-only dependencies. Keeping these out of local runs avoids downloading the
+# large AWS SDK bundle when reading/writing local Parquet.
+S3A_PACKAGES = [
+    f"org.apache.hadoop:hadoop-aws:{HADOOP_AWS_VERSION}",
+    f"com.amazonaws:aws-java-sdk-bundle:{AWS_SDK_VERSION}",
+]
 
 
 def _configure_windows_hadoop() -> None:
@@ -75,13 +78,14 @@ def build_spark(
     _configure_windows_hadoop()
     load_dotenv(ROOT / ".env")
 
+    packages = SEDONA_PACKAGES + (S3A_PACKAGES if use_s3a else [])
     builder = (
         SparkSession.builder.master(master or os.getenv("SPARK_MASTER", "local[2]"))
         .appName(app_name)
         .config("spark.ui.enabled", "false")
         .config("spark.sql.shuffle.partitions", str(shuffle_partitions))
         .config("spark.sql.adaptive.enabled", "true")
-        .config("spark.jars.packages", PACKAGES)
+        .config("spark.jars.packages", ",".join(packages))
     )
 
     if use_s3a:
@@ -103,7 +107,16 @@ def build_spark(
     spark = builder.getOrCreate()
     spark.sparkContext.setLogLevel("ERROR")
 
-    from sedona.spark import SedonaContext
+    try:
+        from sedona.spark import SedonaContext
+    except ModuleNotFoundError:
+        # The Sedona jars are on the classpath but the optional Python package is
+        # not installed. Register the SQL functions directly on the JVM; the job
+        # only uses ST_* functions through Spark SQL, so this is sufficient.
+        spark._jvm.org.apache.sedona.sql.utils.SedonaSQLRegistrator.registerAll(
+            spark._jsparkSession
+        )
+        return spark
 
     return SedonaContext.create(spark)
 

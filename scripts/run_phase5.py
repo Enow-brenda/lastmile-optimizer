@@ -12,7 +12,12 @@ from pyspark.sql import functions as F
 from pyspark.ml.feature import VectorAssembler
 from pyspark.ml.classification import GBTClassifier
 from pyspark.ml.evaluation import BinaryClassificationEvaluator
-from spark.utils.spark_session import build_spark, read_processed, write_geospatial
+from spark.utils.spark_session import (
+    build_spark,
+    geospatial_path,
+    read_processed,
+    write_geospatial,
+)
 
 
 def main():
@@ -22,8 +27,10 @@ def main():
         attempts = read_processed(spark, "delivery_attempts", use_minio=False)
         gps      = read_processed(spark, "gps_traces",     use_minio=False)
         # We also need attempt_spatial_features built in Phase 4; read it
-        # Read attempt_spatial_features parquet; use absolute Windows path to avoid URI issues
-        attempt_spatial = spark.read.parquet(r"D:\Masters stuff\cloud computing and virtualisation\SN-Last Mile Optimizer\data\generated\geospatial\attempt_spatial_features.parquet")
+        # from the local generated directory (portable across OSes/containers).
+        attempt_spatial = spark.read.parquet(
+            geospatial_path("attempt_spatial_features", use_minio=False)
+        )
 
         # Join delivery_failure label from attempts
         attempt_spatial_with_label = attempt_spatial.join(

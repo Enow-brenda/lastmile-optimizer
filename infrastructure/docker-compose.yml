@@ -41,6 +41,26 @@ services:
       - lastmile-net
     restart: "no"
 
+  model-init:
+    image: elestio/minio:latest
+    container_name: lastmile-model-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    volumes:
+      - ../ml/models:/models:ro
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 ${MINIO_ROOT_USER:-minioadmin} ${MINIO_ROOT_PASSWORD:-minioadmin123} &&
+      mc mb --ignore-existing local/models &&
+      mc rm --recursive --force local/models/gbt_phase5 >/dev/null 2>&1;
+      mc mirror --overwrite /models/gbt_phase5 local/models/gbt_phase5 &&
+      echo 'Trained model uploaded to MinIO models bucket'
+      "
+    networks:
+      - lastmile-net
+    restart: "no"
+
   mongo:
     image: mongo:7
     container_name: lastmile-mongo
@@ -60,6 +80,43 @@ services:
       timeout: 5s
       retries: 10
       start_period: 20s
+
+  backend:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    container_name: lastmile-backend
+    environment:
+      MODEL_PATH: /app/ml/models/gbt_phase5
+      MONGO_URI: mongodb://${MONGO_ROOT_USER:-lastmile}:${MONGO_ROOT_PASSWORD:-lastmile123}@mongo:27017/?authSource=admin
+      MONGO_DB: ${MONGO_DB:-lastmile}
+      SPARK_MASTER: local[1]
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - lastmile-net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 60s
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: lastmile-frontend
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      backend:
+        condition: service_started
+    networks:
+      - lastmile-net
 
   spark-master:
     profiles: ["processing"]
@@ -86,23 +143,30 @@ services:
     networks:
       - lastmile-net
 
-  backend:
-    image: python:3.11-slim
-    container_name: lastmile-backend
-    working_dir: /app
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
-    ports:
-      - "${BACKEND_PORT:-8000}:8000"
-    networks:
-      - lastmile-net
-
-  frontend:
+  spark-jobs:
+    profiles: ["processing"]
     build:
-      context: ../frontend
-      dockerfile: Dockerfile
-    container_name: lastmile-frontend
-    ports:
-      - "${FRONTEND_PORT:-5173}:5173"
+      context: ..
+      dockerfile: infrastructure/spark/Dockerfile
+    container_name: lastmile-spark-jobs
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      # Reliable default: Spark runs inside this container. Set
+      # SPARK_JOB_MASTER=spark://spark-master:7077 to use the cluster instead.
+      SPARK_MASTER: ${SPARK_JOB_MASTER:-local[4]}
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+    volumes:
+      - ../data:/opt/lastmile/data
+      - "../data and resources:/opt/lastmile/data and resources:ro"
+      - ../ml:/opt/lastmile/ml
+    command: >
+      python3 scripts/run_phase3.py &&
+      python3 spark/jobs/geospatial_processing.py --local &&
+      python3 scripts/run_phase5.py
     networks:
       - lastmile-net
 

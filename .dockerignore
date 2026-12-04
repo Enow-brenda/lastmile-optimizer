@@ -1,0 +1,21 @@
+# Keep the Docker build context small; only backend/ and ml/models are copied.
+.git
+.venv
+venv
+**/node_modules
+**/__pycache__
+**/*.pyc
+.hadoop
+.env
+.env.example
+*.log
+
+frontend
+data
+data and resources
+docs
+add_phase4.py
+add_phase4_journal.py
+add_phase5.py
+add_phase6.py
+add_phase7.py

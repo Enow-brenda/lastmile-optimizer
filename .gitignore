@@ -12,6 +12,9 @@ frontend/build/
 frontend/dist/
 ml/models/*
 !ml/models/.gitkeep
+# The Phase 5 model is tiny (~0.07 MB) and is baked into the backend image.
+!ml/models/gbt_phase5/
+!ml/models/gbt_phase5/**
 data/generated/
 data/processed/
 docs/journal/build/
