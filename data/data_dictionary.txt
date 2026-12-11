@@ -1,0 +1,285 @@
+DATA DICTIONARY — LastMile Optimizer (Groupe 7)
+Project: per-attempt delivery failure prediction (probability + reasons + recommendation)
+Course: INF5049 — M2 Data Science — Cloud Computing & Virtualisation (ISJ, Yaoundé)
+Groupe 7: ENOW EWEH Mac Brenda (2526m412), NANA NGUEUBOU Ivana Cindy (2526m422)
+Status: v2.1 (delivery_time = duration clarified; address location authority = Option A documented)
+Last updated: 2026-12-09
+
+CONVENTIONS
+- Formats: raw/ and generated/ = CSV (human-readable). artifacts/curated = Parquet (+ features_sample.csv); artifacts/models = model+JSON/GeoJSON.
+- Keys: *_id = string identifiers. Timestamps ISO-8601. Coordinates WGS84 (lat, lon).
+- Anti-leak: latent risk probability `p` is NEVER stored in generated/attempts or features; kept only in artifacts/generation_manifest.json.
+- "EDA only" = must NOT be used as a training feature or label.
+- Prediction unit: 1 delivery attempt (predicted BEFORE the attempt).
+- LAYERING RULE (static vs per-run): a field that can differ between two attempts of the same
+  order MUST NOT be frozen on deliveries. Placement:
+    * deliveries = static ORDER identity (order_id, order_date, order_time, area, city, category,
+      coordinates, address_id).
+    * routes     = per-RUN context (agent, depot, route_date, route_start_ts = pickup/departure,
+      weather, traffic, distance). Shared by all stops on that tour.
+    * attempts   = the stop/event itself (attempt_ts, route_id, stop_seq, agent_id, outcome).
+    * agents     = per-DRIVER attributes (primary_vehicle, base_city, profile).
+  Consequence: weather/traffic/pickup/vehicle are NOT on deliveries; they flow to an attempt via
+  its route (conditions) and its agent (vehicle), each known before attempt_ts.
+- Raw cleaning: source categoricals carry trailing spaces (e.g. "High ", "motorcycle ", "Urban ").
+  Raw stays immutable; values are trimmed once at generation time.
+
+==================================================
+1) RAW (immutable, reference)
+Path: data/raw/kaggle_dataset/amazon_delivery.csv
+Grain: 1 real order record. Rows: 43,739. Columns: 16.
+Source: Kaggle "Amazon Delivery Dataset" (Sujal Suthar) — https://www.kaggle.com/datasets/sujalsuthar/amazon-delivery-dataset
+Use: generator input / source of truth. Never modified.
+
+Column              Type     Notes / Use
+Order_ID            string   order identifier (join anchor)
+Agent_Age           int      agent age at order time
+Agent_Rating        float    agent rating (54 missing) -> aggregated into agents.rating_mean
+Store_Latitude      float    pickup/store (depot) latitude
+Store_Longitude     float    pickup/store (depot) longitude
+Drop_Latitude       float    drop latitude
+Drop_Longitude      float    drop longitude
+Order_Date          date     order date
+Order_Time          time     order time
+Pickup_Time         time     pickup time -> becomes routes.route_start_ts (per-run departure)
+Weather             string   weather condition (91 missing) -> routes.weather (tour-level; impute)
+Traffic             string   traffic level -> routes.traffic (tour-level; drives GPS speed)
+Vehicle             string   vehicle type -> seeds agents.primary_vehicle distribution (not stored per order/route)
+Area                string   Urban / Metropolitian / Semi-Urban (real field; note source spelling)
+Delivery_Time       int      delivery DURATION (min) = time taken to deliver (NOT a timestamp); post-hoc -> EDA ONLY, BANNED from training features
+Category            string   product category
+
+==================================================
+2) GENERATED (synthetic, derived from raw) — data/generated/ (CSV only)
+Provenance: artifacts/generation_manifest.json (seed, base_rate=0.12, config hash, row counts, run date).
+All generated deterministically from (raw CSV + config + seed).
+Base: 43,739 real orders; missing elements (agents, tours, GPS, attempts/labels/reasons, addresses, costs) are synthesised.
+
+--------------------------------------------------
+2.1 deliveries.csv
+Grain: 1 order (enriched 1:1 from raw). Master order context.
+Use: master join table; EDA; input to feature building.
+Note: agent/route/pickup/weather/traffic vary by ATTEMPT, so they are NOT stored here. They live
+      on attempts/routes/agents (see LAYERING RULE). deliveries holds only static order identity.
+
+Column              Type     Source      Use
+order_id            string   Order_ID    PK
+order_date          date     raw         temporal features (weekday, etc.)
+order_time          time     raw         temporal features (hour)
+area                string   raw         segment/geo grouping (real); trim trailing space
+city                string   derived     coord-cluster label (no city name in raw) for grouping/filter
+category            string   raw         context
+store_lat           float    raw         depot/pickup coord
+store_lon           float    raw         depot/pickup coord
+drop_lat            float    raw         EXACT per-order delivery point (raw truth); authoritative for routing/GPS/distance/map
+drop_lon            float    raw         EXACT per-order delivery point (raw truth); authoritative for routing/GPS/distance/map
+delivery_time_min   int      raw         delivery DURATION (min) = time taken to deliver this order; NOT a delivery timestamp;
+                                         per-order, does not vary by attempt; post-hoc -> EDA ONLY, BANNED from training features
+address_id          string   synthetic   FK -> addresses (clustered/canonicalized drop location)
+final_status        string   derived     delivered | failed_final (convenience, from attempts)
+n_attempts          int      derived     number of attempts for this order (convenience)
+
+Intentionally NOT included here (moved to the run layer):
+  agent_id, route_id, stop_seq -> attempts
+  pickup_time -> routes.route_start_ts (depot departure for the tour)
+  weather, traffic -> routes (conditions of that tour/day)
+  vehicle -> agents.primary_vehicle (a driver attribute, not an order attribute)
+  agent_age, agent_rating -> agents
+
+--------------------------------------------------
+2.2 agents.csv
+Grain: 1 synthetic driver.
+Use: driver dimension; ops filter; agent-consistency in (re)assignment.
+
+Column              Type     Source      Use
+agent_id            string   synthetic   PK
+base_city           string   derived     assignment scope (coord-cluster)
+primary_vehicle     string   derived     SINGLE home of vehicle; drawn from raw Vehicle distribution; trim spaces.
+                                         Attempt/route vehicle is this value via agent_id (never duplicated elsewhere)
+age                 int      derived     profile (from orders assigned)
+rating_mean         float    derived     mean of Agent_Rating over agent's orders (imputed); profile
+n_orders            int      derived     DESCRIPTIVE only (dashboard/EDA)
+n_failed            int      derived     DESCRIPTIVE only (dashboard/EDA) — not a training feature
+success_rate        float    derived     1 - n_failed/n_orders; DESCRIPTIVE only
+
+NOTE: n_orders/n_failed/success_rate are global summaries for display. The MODEL uses
+      time-aware priors (e.g. agent_prior_fail_rate BEFORE attempt_ts) computed in features,
+      not these global totals.
+
+--------------------------------------------------
+2.3 routes.csv
+Grain: 1 tour = 1 agent + 1 route_date + 1 city.
+       A reattempt places the same order as a stop on a LATER route (same or different agent).
+Use: "reconstituer les tournées"; route distance; /routes endpoint; map polylines;
+     SINGLE source of per-run conditions (weather, traffic, pickup/departure) shared by all its stops.
+
+Column              Type     Source      Use
+route_id            string   synthetic   PK
+agent_id            string   synthetic   FK -> agents (who ran this tour) => vehicle = agents.primary_vehicle
+route_date          date     derived     tour date
+city                string   derived     coord-cluster (groups realistic tours) + filter
+area                string   raw         Urban/Metropolitian/Semi-Urban; trim trailing space
+depot_lat           float    derived     tour start (store/pickup coord) — route origin / distance
+depot_lon           float    derived     tour start
+weather             string   raw->derived conditions of the tour/day (impute missing); from raw Weather of the
+                                         orders on the tour — collapsed to ONE tour value (mode). Attempts inherit via route_id
+traffic             string   raw->derived conditions of the tour/day; from raw Traffic of the orders on the tour —
+                                         collapsed to ONE tour value (mode). Drives GPS speed; attempts inherit via route_id
+n_stops             int      computed    number of stops on tour (KPI/feature)
+route_start_ts      datetime synthetic   pickup/departure for the tour (= per-run pickup time), from order/pickup times
+route_end_ts        datetime synthetic   timeline/GPS end
+est_distance_km     float    computed    haversine-sum * road_factor (1.25); refined by Sedona later
+
+NOTE: weather/traffic are tour-level facts (a whole run shares the day's conditions), so all stops on a
+      route see the same values. vehicle is NOT here — it is agent-owned (agents.primary_vehicle).
+
+--------------------------------------------------
+2.4 gps_points.csv
+Grain: 1 GPS ping. GPS is PER ROUTE TRACE (not per order). Orders are stops on the trace.
+Use: Sedona route reconstruction & real distance; map polyline.
+
+Flow example (2 orders, same route R1):
+  depot -> (pings leg_index=0) -> STOP O1 (is_stop=true) -> (pings leg_index=1) -> STOP O2 (is_stop=true)
+  = 1 shared route/trace, 2 stops, 2 attempts.
+
+Column              Type     Source      Use
+route_id            string   FK routes   which tour this trace belongs to
+seq                 int      synthetic   point order within route
+ts                  datetime synthetic   interpolated timestamp
+lat                 float    synthetic   interpolated (store->drops) + jitter
+lon                 float    synthetic   interpolated + jitter
+speed_kmh           float    synthetic   from Traffic (slower in Jam/High) + noise
+leg_index           int      synthetic   which stop-to-stop leg (0 = depot->first stop)
+is_stop             bool     synthetic   true at actual stop points
+
+--------------------------------------------------
+2.5 addresses.csv
+Grain: 1 recurring drop address/location (canonicalized drop coord cluster).
+Use: per-address failure history (key feature); address-driven reasons; Mongo history; dashboard.
+
+Column              Type     Source      Use
+address_id          string   synthetic   PK
+lat                 float    derived     Cluster CENTROID latitude — grouping/history/display only, NOT the per-order delivery point
+lon                 float    derived     Cluster CENTROID longitude — grouping/history/display only, NOT the per-order delivery point
+city                string   derived     coord-cluster
+area                string   raw         area context
+address_type        string   synthetic   house | office | apartment | gated | shop (risk/reason driver)
+access_constraint   string   synthetic   none | gate | guarded | limited_hours (risk/reason driver)
+landmark_clarity    string   synthetic   good | poor (risk/reason driver)
+address_difficulty  string   synthetic   low | medium | high (RULED; see below)
+
+NOTE (Option A — keep both exact coord and address cluster):
+  Orders→address is MANY-TO-ONE: 43,739 raw orders map to only ~4,367 distinct exact drop points
+  (~10 orders per point). Exact per-order coords may jitter within a cluster, so addresses.lat/lon
+  (centroid) is intentionally NOT equal to deliveries.drop_lat/drop_lon (exact point).
+  Feature-use rule:
+    * routing / GPS / distance / map -> deliveries.drop_lat/drop_lon (exact)
+    * address grouping / history / risk -> address_id -> addresses (centroid + attributes)
+    * do NOT feed drop_* and addresses.lat/lon as separate model features (they are collinear)
+
+address_difficulty RULE (documented, in config):
+  bucketed score from address_type + access_constraint + landmark_clarity + area context + small noise.
+  Examples: gated + poor_landmark + dense area -> high; house + good_landmark -> low.
+  It is a risk/reason INPUT, not the label.
+
+--------------------------------------------------
+2.6 attempts.csv  (CORE — prediction unit)
+Grain: 1 delivery attempt = 1 prediction moment. 1..N attempts per order.
+Use: training label; reason; cost inputs; evaluation. Predicted BEFORE the attempt.
+Context is resolved by joins (no duplicated condition columns here):
+  agent/vehicle  <- agents.primary_vehicle via agent_id
+  weather/traffic/pickup <- routes (weather, traffic, route_start_ts) via route_id
+  drop location  <- addresses via address_id
+
+Column              Type     Source      Use
+attempt_id          string   synthetic   PK
+order_id            string   FK deliveries join (many attempts per order possible)
+attempt_number      int      synthetic   1..N (sequence for this order)
+attempt_date        date     synthetic   date of this attempt
+attempt_ts          datetime synthetic   timestamp (before attempt) — time features
+agent_id            string   FK agents   who performed THIS attempt
+route_id            string   FK routes   route/stop this attempt belongs to
+stop_seq            int      synthetic   stop position within that route
+address_id          string   FK addresses address for this attempt
+failed              int      synthetic   0/1 TARGET (calibrated ~12% per attempt, configurable)
+failure_reason      string   synthetic   reason code (NULL if failed=0); see taxonomy
+failure_actor       string   synthetic   customer|address|agent|environment|ops (NULL if success)
+is_final            bool     synthetic   true if no further attempt
+reassigned_next     bool     synthetic   true if next attempt assigned to a different agent
+next_agent_id       string   synthetic   agent for next attempt (NULL if final/not reassigned)
+cost_fail           float    config      cost of a failed attempt (≈17.20, Loqate/OneRail anchor)
+cost_prevent        float    config      cost of preventive action (cheaper than fail)
+
+FAILURE REASON TAXONOMY (mirrors literature; weights in config/reason_taxonomy.yaml):
+  customer_absent (~36%), wrong_address/incomplete (~15%), address_not_found/poor_landmark (~10%),
+  access_denied/gated (~10%), unsafe_area (~5%), weather_delay/environment (~10%),
+  agent_issue (~9%), other_ops (~5%).  (calibrated; distribution documented.)
+
+SIMULATION RULES (v1 defaults, to validate):
+- Attempt 1 created for every order. ~12% fail/attempt (configurable base_rate).
+- On failure: decide retry (yes/no), delay (+1/+2 days, config), reassignment (more likely when
+  failure_actor=agent or agent prior fail-rate is high; else usually same agent), cap at
+  max_attempts (default 3). Most orders eventually delivered.
+- Latent risk f(weather, traffic, area, address_difficulty/landmark, agent_rating/prior_fail,
+  time/weekday, address_prior_fail_rate, attempt_number, + noise + interactions) -> sigmoid -> label.
+- REATTEMPT CONDITIONS (date-conditioned + persistence):
+    * weather/traffic are generated for the attempt's OWN route (route_date, city, hour), NOT
+      inherited from the original order.
+    * weather ~ empirical P(weather | month, city) with day-to-day persistence (Markov: ~70% keep the
+      previous attempt's weather, else redraw); traffic ~ P(traffic | weekday, hour-of-attempt, area)
+      with mild persistence. All deterministic from seed.
+    * attempt 1 uses its real day's values; later attempts re-derive. A tour's value is drawn once and
+      shared by all its stops.
+- VEHICLE is never resampled independently: it is agents.primary_vehicle of the attempt's agent, so it
+  changes only through (re)assignment.
+- failure_reason/failure_actor sampled by dominant contributors (agent fault possible).
+- ANTI-LEAK: only history BEFORE attempt_ts used for priors; no global totals, no latent `p`. Conditions
+  come from the attempt's route (known before attempt_ts), never from original-order delivery values.
+
+==================================================
+3) ARTIFACTS (pipeline outputs) — data/artifacts/
+generation_manifest.json       provenance: seed, base_rate, config, row counts, checksums, run date
+curated/features.parquet       engineered features, 1 row per attempt + label (Spark/Sedona)
+curated/zones.parquet          spatial cell aggregates (density, fail rate) for heatmap
+curated/routes_geo.json        reconstructed route LineStrings (GeoJSON)
+curated/features_sample.csv    small human-readable sample of features
+models/gbt_model/              Spark MLlib GBT model
+models/metrics.json            PR-AUC, ROC-AUC, precision, recall, F1, baseline comparison
+models/threshold_sweep.parquet precision/recall/expected_cost vs threshold
+models/feature_importance.json feature importances (+ SHAP/explainer outputs)
+
+==================================================
+4) RELATIONSHIPS (keys)
+agents (1) —— (N) routes
+routes (1) —— (N) gps_points
+routes (1) —— (N) attempts           (an attempt is a stop on a route)
+deliveries (1) —— (N) attempts       (reattempts over days; same order)
+addresses (1) —— (N) deliveries
+addresses (1) —— (N) attempts
+
+deliveries.order_id == attempts.order_id
+attempts.agent_id   -> agents.agent_id
+attempts.route_id   -> routes.route_id
+attempts.address_id -> addresses.address_id
+
+Flow of per-run context (resolved by joins, never duplicated):
+  vehicle        : agents.primary_vehicle                          -> via attempts.agent_id
+  weather,traffic: routes.weather / routes.traffic                  -> via attempts.route_id
+  pickup time    : routes.route_start_ts                            -> via attempts.route_id
+
+Location authority (Option A — keep both):
+  routing/GPS/distance/map        -> deliveries.drop_lat/drop_lon (exact per-order point)
+  address grouping/history/risk   -> address_id -> addresses (centroid + attributes)
+  Do NOT feed drop_* and addresses.lat/lon as separate model features (collinear).
+
+==================================================
+5) CONFIG (committed, in config/) — Phase 1
+generator.yaml: seed=42, base_rate=0.12, max_attempts=3, road_factor=1.25, gps_point_interval_s=30,
+  stops_per_route=[3,12], retry_prob=0.80, reassign_prob_agent_fault=0.70, reassign_prob_other=0.20,
+  reattempt_delay_days=[1,2], coord_valid_lat=[5,35], coord_valid_lon=[68,98], city_bounds_file
+cost_config.yaml: cost_fail=17.20, cost_prevent=8.60, tau=cost_prevent/cost_fail=0.50
+reason_taxonomy.yaml: reason -> {weight, actor}; weights sum to 1.0 (validated by generator)
+city_bounds.yaml: 8 anonymous city coordinate clusters (kmeans k=8, seed=42) derived from raw
+  Store coords; padded boxes + centroids; 40,046 valid rows, 3,693 invalid excluded
+  (3,505 zero-coords, 188 negative lat, 27 negative lon). Assignment = nearest centroid.
+All config values are captured via a config hash in artifacts/generation_manifest.json.

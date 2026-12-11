@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Node
+web/node_modules/
+web/dist/
+npm-debug.log*
+
+# Env/secrets
+.env
+.env.*
+!.env.example
+
+# Local runtime data / large or generated
+data/minio/
+data/app.db
+data/app.db-*
+data/generated/gps_points.csv
+
+# Hadoop/Spark local junk
+.hadoop/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# One-off helpers
+_make_ppt.py
+tmp_affectation.txt

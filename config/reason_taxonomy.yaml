@@ -1,0 +1,30 @@
+# LastMile Optimizer — failure reason taxonomy
+# Weights are literature-aligned and MUST sum to 1.0 (validated by the generator).
+# `actor` is the responsible party; it drives reassignment logic and the
+# recommendation text returned per attempt.
+
+reasons:
+  customer_absent:
+    weight: 0.36
+    actor: customer
+  wrong_address_incomplete:
+    weight: 0.15
+    actor: address
+  address_not_found_poor_landmark:
+    weight: 0.10
+    actor: address
+  access_denied_gated:
+    weight: 0.10
+    actor: address
+  unsafe_area:
+    weight: 0.05
+    actor: environment
+  weather_delay_environment:
+    weight: 0.10
+    actor: environment
+  agent_issue:
+    weight: 0.09
+    actor: agent
+  other_ops:
+    weight: 0.05
+    actor: ops

@@ -1,0 +1,32 @@
+# LastMile Optimizer — generator configuration
+# Consumed by the data generator (Phase 2). Everything is deterministic given `seed`.
+# Any change to these values must be captured via the config hash in
+# artifacts/generation_manifest.json so a run can be reproduced exactly.
+
+seed: 42
+
+# --- Outcome calibration ---
+base_rate: 0.12            # target per-attempt failure probability (sigmoid calibrated to this)
+max_attempts: 3            # hard cap on attempts per order
+
+# --- Retry / reassignment dynamics ---
+retry_prob: 0.80                 # P(create a next attempt | failure and attempts < max_attempts)
+reattempt_delay_days: [1, 2]     # candidate day gaps before the next attempt (sampled)
+reassign_prob_agent_fault: 0.70  # P(reassign to a different agent | failure_actor = agent)
+reassign_prob_other: 0.20        # P(reassign to a different agent | other failure actors)
+
+# --- Routes / tours ---
+stops_per_route: [3, 12]    # min/max stops bundled into one tour
+road_factor: 1.25           # haversine distance -> estimated road distance multiplier
+max_route_leg_km: 60        # split route when consecutive stop/depot leg exceeds this (guards bad geo clusters)
+gps_point_interval_s: 30    # seconds between GPS pings within a route trace
+
+# --- Coordinate validity filter (applied before city derivation / generation) ---
+# Raw data has invalid points (3,505 zero-coord, 188 negative lat, 27 negative lon).
+coord_valid_lat: [5, 35]
+coord_valid_lon: [68, 98]
+
+# --- City derivation ---
+# Per-city bounding boxes / centroids live in the file below, derived from the raw coords.
+city_bounds_file: config/city_bounds.yaml
+city_bounds_source: data/raw/kaggle_dataset/amazon_delivery.csv

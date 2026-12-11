@@ -1,0 +1,77 @@
+# LastMile Optimizer — city coordinate clusters
+# The raw dataset has NO city name field. Cities are anonymous coordinate clusters whose
+# names are city_1..city_8. Boxes/centroids below are derived from raw Store coordinates
+# with k-means (k=8, seed=42), padded by 0.05 deg (~5.5 km) around each cluster's min/max.
+#
+# Invalid raw coords were excluded BEFORE clustering: lat not in [5,35] or lon not in [68,98]
+# (3,693 of 43,739 rows: 3,505 zero-coords, 188 negative lat, 27 negative lon).
+#
+# Assignment rule: a point belongs to the cluster with the NEAREST centroid (boxes overlap,
+# so boxes are for display/filtering only, not for hard assignment).
+
+derivation:
+  method: kmeans
+  n_clusters: 8
+  seed: 42
+  features: [Store_Latitude, Store_Longitude]
+  padding_deg: 0.05
+  valid_rows: 40046
+  excluded_rows: 3693
+
+cities:
+  city_1:
+    n_orders: 9654
+    lat_min: 9.9071
+    lat_max: 13.0792
+    lon_min: 76.1930
+    lon_max: 77.7494
+    centroid: [11.9467, 77.0362]
+  city_2:
+    n_orders: 7111
+    lat_min: 15.1079
+    lat_max: 19.9387
+    lon_min: 72.7631
+    lon_max: 75.4224
+    centroid: [18.6458, 73.5256]
+  city_3:
+    n_orders: 5563
+    lat_min: 26.4135
+    lat_max: 30.9641
+    lon_min: 75.7028
+    lon_max: 80.4229
+    centroid: [27.6243, 76.7033]
+  city_4:
+    n_orders: 4558
+    lat_min: 21.0996
+    lat_max: 22.3700
+    lon_min: 72.7187
+    lon_max: 73.2209
+    centroid: [21.5472, 72.9133]
+  city_5:
+    n_orders: 3628
+    lat_min: 22.4641
+    lat_max: 25.5098
+    lon_min: 81.7817
+    lon_max: 88.4835
+    centroid: [23.5262, 85.3584]
+  city_6:
+    n_orders: 3482
+    lat_min: 22.6018
+    lat_max: 23.3163
+    lon_min: 75.8161
+    lon_max: 77.4870
+    centroid: [22.8001, 76.0853]
+  city_7:
+    n_orders: 3047
+    lat_min: 17.3604
+    lat_max: 17.5332
+    lon_min: 78.2796
+    lon_max: 78.6021
+    centroid: [17.4364, 78.4090]
+  city_8:
+    n_orders: 3003
+    lat_min: 12.9228
+    lat_max: 13.1418
+    lon_min: 80.1246
+    lon_max: 80.3252
+    centroid: [13.0348, 80.2385]

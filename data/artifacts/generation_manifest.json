@@ -1,0 +1,93 @@
+{
+  "project": "LastMile Optimizer (Groupe 7)",
+  "generated_at_utc": "2026-12-09T19:16:54Z",
+  "seed": 42,
+  "base_rate": 0.12,
+  "max_attempts": 3,
+  "config_hash_sha256": "447f0db6d984385c3f3685221272d928ed027e2648cc4e6766cb6413b515a160",
+  "config": {
+    "seed": 42,
+    "base_rate": 0.12,
+    "max_attempts": 3,
+    "retry_prob": 0.8,
+    "reattempt_delay_days": [
+      1,
+      2
+    ],
+    "reassign_prob_agent_fault": 0.7,
+    "reassign_prob_other": 0.2,
+    "stops_per_route": [
+      3,
+      12
+    ],
+    "road_factor": 1.25,
+    "gps_point_interval_s": 30,
+    "coord_valid_lat": [
+      5,
+      35
+    ],
+    "coord_valid_lon": [
+      68,
+      98
+    ],
+    "city_bounds_file": "config/city_bounds.yaml",
+    "city_bounds_source": "data/raw/kaggle_dataset/amazon_delivery.csv"
+  },
+  "stats": {
+    "rows_total": 43739,
+    "rows_valid": 40046,
+    "rows_invalid": 3693,
+    "rows_zero_store": 3505,
+    "rows_neg_store_lat": 188,
+    "rows_neg_store_lon": 27,
+    "n_orders": 40046,
+    "n_agents": 339,
+    "n_routes": 13488,
+    "n_attempts": 43193,
+    "n_gps_points": 19802933,
+    "n_addresses": 4064,
+    "attempt_fail_rate": 0.09207510476234575,
+    "final_failed_rate": 0.020726164910353093,
+    "avg_attempts_per_order": 1.07858462767817,
+    "calibration_intercept": -3.3686785747019075
+  },
+  "files": {
+    "deliveries": {
+      "path": "data/generated/deliveries.csv",
+      "rows": 40046,
+      "sha256": "36423c0e42769b76bd3e5172d03707b0480d360e8282048c26256c971e57dc99"
+    },
+    "agents": {
+      "path": "data/generated/agents.csv",
+      "rows": 339,
+      "sha256": "c4f7c983cf995cf38e64201037234c954f1985625eb2e389629bb6f31e305156"
+    },
+    "routes": {
+      "path": "data/generated/routes.csv",
+      "rows": 13488,
+      "sha256": "aaab1677d73cf7edb718e478abb076c7e68ac62f118b79f14e18d19598fd0273"
+    },
+    "attempts": {
+      "path": "data/generated/attempts.csv",
+      "rows": 43193,
+      "sha256": "f85b1120d033b679238d87a0c91fa2543d9db1af3906e80d6bb13d2bc1d830cc"
+    },
+    "gps_points": {
+      "path": "data/generated/gps_points.csv",
+      "rows": 19802933,
+      "sha256": "839392ed604d7b858bcb3fb996e4a71a7b86e0065aae79d26c34f9bfb0dd3da2"
+    },
+    "addresses": {
+      "path": "data/generated/addresses.csv",
+      "rows": 4064,
+      "sha256": "03ced5ba990cf801b70870854f73e33340fad83470c3a9410010b7099ae13029"
+    }
+  },
+  "notes": [
+    "Latent risk probability p is NOT stored in generated tables (anti-leak).",
+    "failure_actor/failure_reason are simulated attributions (not observed ground truth).",
+    "Reattempt weather/traffic rederived per route date with Markov persistence.",
+    "Vehicle is agent-owned (agents.primary_vehicle); not duplicated on deliveries/routes.",
+    "stops_per_route is a chunking bound; route size = actual assigned attempts."
+  ]
+}

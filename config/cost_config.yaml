@@ -1,0 +1,9 @@
+# LastMile Optimizer — cost model (currency: USD)
+# Anchors: Loqate / OneRail last-mile cost studies.
+
+cost_fail: 17.20     # cost of a failed delivery attempt
+cost_prevent: 8.60   # cost of a preventive intervention (cheaper than a failure)
+
+# Expected-cost-optimal decision threshold:
+#   predict "fail" when P(fail) >= tau, where tau = cost_prevent / cost_fail
+tau: 0.50            # = 8.60 / 17.20

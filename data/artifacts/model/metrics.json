@@ -1,0 +1,221 @@
+{
+  "model": "spark_gbt_native",
+  "trainer": "pyspark.ml.classification.GBTClassifier",
+  "random_state": 42,
+  "n_total": 43193,
+  "n_train": 30235,
+  "n_val": 6471,
+  "n_test": 6487,
+  "split": {
+    "train_frac": 0.7,
+    "val_frac": 0.15,
+    "test_frac": 0.15
+  },
+  "cutoff_train_end": "2022-03-25 20:22:00",
+  "cutoff_val_end": "2022-03-31 22:35:00",
+  "n_features_input": 50,
+  "cat_features": [
+    "city",
+    "area",
+    "weather",
+    "traffic",
+    "primary_vehicle",
+    "category",
+    "delivery_area",
+    "address_type",
+    "access_constraint",
+    "landmark_clarity",
+    "address_difficulty"
+  ],
+  "num_features": [
+    "attempt_number",
+    "stop_seq",
+    "n_stops",
+    "est_distance_km",
+    "route_start_hour",
+    "mins_since_route_start",
+    "agent_age",
+    "agent_rating_mean",
+    "store_lat",
+    "store_lon",
+    "drop_lat",
+    "drop_lon",
+    "delivery_distance_km",
+    "attempt_hour",
+    "attempt_dayofweek",
+    "attempt_is_weekend",
+    "attempt_month",
+    "agent_prior_attempts",
+    "agent_prior_failures",
+    "agent_prior_fail_rate",
+    "address_prior_attempts",
+    "address_prior_failures",
+    "address_prior_fail_rate",
+    "is_reattempt",
+    "distance_per_stop",
+    "stops_per_km",
+    "high_difficulty",
+    "late_in_route",
+    "combined_prior_risk",
+    "max_prior_risk",
+    "reattempt_addr_risk",
+    "rush_hour",
+    "high_traffic_flag",
+    "rush_x_traffic",
+    "night_hour",
+    "low_agent_rating",
+    "bad_weather_hard_addr",
+    "agent_id_te",
+    "address_id_te"
+  ],
+  "target_encoded": [
+    "agent_id_te",
+    "address_id_te"
+  ],
+  "calibration": {
+    "method": "isotonic"
+  },
+  "threshold": {
+    "tau_theory": 0.5,
+    "tau_selected_val_cost": 0.5,
+    "tau_best_cost": 10595.199999999999,
+    "baseline_cost": 10595.199999999999
+  },
+  "chosen_policy": {
+    "tau": 0.5,
+    "rationale": "calibrated probabilities; theoretical cost-optimal tau=cost_prevent/cost_fail"
+  },
+  "train": {
+    "n": 30235,
+    "base_rate": 0.09075574665123201,
+    "roc_auc": 0.8703890223601406,
+    "pr_auc": 0.3654125848775409,
+    "brier": 0.07260829985646036,
+    "tau": 0.5,
+    "precision": 0.6843434343434344,
+    "recall": 0.09876093294460642,
+    "f1": 0.17261146496815286,
+    "tp": 271,
+    "fp": 125,
+    "tn": 27366,
+    "fn": 2473,
+    "policy_total_cost": 45941.2,
+    "baseline_do_nothing_cost": 47196.799999999996,
+    "cost_savings_vs_do_nothing": 1255.5999999999985
+  },
+  "val": {
+    "n": 6471,
+    "base_rate": 0.09519394220367795,
+    "roc_auc": 0.5722097607772245,
+    "pr_auc": 0.11461533300598584,
+    "brier": 0.0853792464438075,
+    "tau": 0.5,
+    "precision": 0.5,
+    "recall": 0.0016233766233766235,
+    "f1": 0.003236245954692557,
+    "tp": 1,
+    "fp": 1,
+    "tn": 5854,
+    "fn": 615,
+    "policy_total_cost": 10595.2,
+    "baseline_do_nothing_cost": 10595.199999999999,
+    "cost_savings_vs_do_nothing": -1.8189894035458565e-12
+  },
+  "test": {
+    "n": 6487,
+    "base_rate": 0.0951133035301372,
+    "roc_auc": 0.575117690423796,
+    "pr_auc": 0.116560904761029,
+    "brier": 0.0853715569349604,
+    "tau": 0.5,
+    "precision": 0.2857142857142857,
+    "recall": 0.0032414910858995136,
+    "f1": 0.00641025641025641,
+    "tp": 2,
+    "fp": 5,
+    "tn": 5865,
+    "fn": 615,
+    "policy_total_cost": 10638.2,
+    "baseline_do_nothing_cost": 10612.4,
+    "cost_savings_vs_do_nothing": -25.80000000000109
+  },
+  "test_raw_uncalibrated": {
+    "n": 6487,
+    "base_rate": 0.0951133035301372,
+    "roc_auc": 0.6093169399661492,
+    "pr_auc": 0.13910652605107654,
+    "brier": 0.08678222811442446,
+    "tau": 0.5,
+    "precision": 0.2857142857142857,
+    "recall": 0.006482982171799027,
+    "f1": 0.012678288431061807,
+    "tp": 4,
+    "fp": 10,
+    "tn": 5860,
+    "fn": 613,
+    "policy_total_cost": 10664.0,
+    "baseline_do_nothing_cost": 10612.4,
+    "cost_savings_vs_do_nothing": -51.600000000000364
+  },
+  "topk_test": {
+    "top_5pct": {
+      "k_pct": 0.05,
+      "n_flagged": 324,
+      "precision": 0.18518518518518517,
+      "recall": 0.09724473257698542,
+      "lift": 1.9469956179842727
+    },
+    "top_10pct": {
+      "k_pct": 0.1,
+      "n_flagged": 649,
+      "precision": 0.13405238828967642,
+      "recall": 0.14100486223662884,
+      "lift": 1.4093968279337616
+    },
+    "top_20pct": {
+      "k_pct": 0.2,
+      "n_flagged": 1297,
+      "precision": 0.1125674633770239,
+      "recall": 0.2366288492706645,
+      "lift": 1.1835091327824216
+    }
+  },
+  "calibration_bins_test": [
+    {
+      "bin_lo": 0.0,
+      "bin_hi": 0.1,
+      "count": 2192,
+      "mean_pred": 0.07299940631953525,
+      "frac_pos": 0.06341240875912409
+    },
+    {
+      "bin_lo": 0.1,
+      "bin_hi": 0.2,
+      "count": 4288,
+      "mean_pred": 0.10937653583116663,
+      "frac_pos": 0.11100746268656717
+    },
+    {
+      "bin_lo": 0.5,
+      "bin_hi": 0.6000000000000001,
+      "count": 7,
+      "mean_pred": 0.5,
+      "frac_pos": 0.2857142857142857
+    }
+  ],
+  "cost_config": {
+    "cost_fail": 17.2,
+    "cost_prevent": 8.6,
+    "tau": 0.5
+  },
+  "data_source": "data/artifacts/curated/features.parquet",
+  "spark_params": {
+    "maxDepth": 4,
+    "maxIter": 40,
+    "stepSize": 0.05,
+    "subsamplingRate": 0.8,
+    "featureSubsetStrategy": "sqrt",
+    "minInstancesPerNode": 25,
+    "maxBins": 32
+  }
+}
